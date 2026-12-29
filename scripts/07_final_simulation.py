@@ -18,13 +18,14 @@ Scoring (plan, Section 5): coverage counts "not enough evidence" and failed
 estimates as misses. Unsafe stop: said stop with under 80% found. Missed stop:
 80% or more found but the rule did not say stop.
 
-Every fit is saved as it finishes; rerun the same command to resume.
-Saves results/07_sim_fits.csv, 07_sim_summary.txt, 07_sim_coverage.png,
-      07_sim_decisions.png and their .csv data.
-Run from the repository root, in two parts of about 2 to 3 hours each:
-  python scripts/07_final_simulation.py --scenario A
-  python scripts/07_final_simulation.py --scenario B
-Each part prints the summary of everything finished so far.
+Every fit is saved as it finishes, one file per scenario
+(results/07_sim_fits_A.csv, 07_sim_fits_B.csv); rerun to resume.
+Also saves 07_sim_summary.txt, 07_sim_coverage.png, 07_sim_decisions.png
+and their .csv data. The official run is the GitHub Actions workflow
+.github/workflows/final-simulation.yml, which runs A and B side by side.
+Run locally from the repository root, one scenario at a time:
+  python scripts/07_final_simulation.py --scenario A --no-summary
+  python scripts/07_final_simulation.py --summary-only
 Quick check first (a few minutes):  python scripts/07_final_simulation.py --quick
 """
 import csv
@@ -45,7 +46,12 @@ from src.scoring import score  # noqa: E402
 
 warnings.filterwarnings("ignore")
 OUT = Path("results")
-FITS = OUT / "07_sim_fits.csv"
+LEGACY = OUT / "07_sim_fits.csv"   # single file used before the split by scenario
+PREFIX = "07_sim_fits"
+
+
+def fits_path(scenario):
+    return OUT / f"{PREFIX}_{scenario}.csv"
 SEED = 20261229
 J, K = 10, 4
 SIZES = (10, 25)
@@ -86,35 +92,52 @@ def simulate(scenario, rep):
 
 
 def migrate():
-    """Fits made before V2 treated known flaws as a random sample are kept for
+    """Move fits from the old single file into one file per scenario.
+    Fits made before V2 treated known flaws as a random sample are kept for
     the baselines and V1 (unchanged) and dropped for V2, which is refitted."""
-    if not FITS.exists():
+    if not LEGACY.exists():
         return
-    with FITS.open() as f:
+    with LEGACY.open() as f:
         reader = csv.DictReader(f)
-        if "version" in (reader.fieldnames or []):
-            return
+        has_version = "version" in (reader.fieldnames or [])
         rows = list(reader)
-    keep = [{**r, "version": "1"} for r in rows if not r["method"].startswith("V2")]
-    with FITS.open("w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=FIELDS)
-        w.writeheader()
-        w.writerows({k: r.get(k) for k in FIELDS} for r in keep)
-    print(f"Kept {len(keep)} earlier fits (baselines and V1); "
-          f"dropped {len(rows) - len(keep)} old V2 fits to refit them.")
+    if has_version:
+        keep = rows
+    else:
+        keep = [{**r, "version": "1"} for r in rows if not r["method"].startswith("V2")]
+    for scen in sorted({r["scenario"] for r in keep}):
+        path = fits_path(scen)
+        old = []
+        if path.exists():
+            with path.open() as f:
+                old = list(csv.DictReader(f))
+        seen = {(r["rep"], r["plan_type"], r["method"]) for r in old}
+        new = [r for r in keep if r["scenario"] == scen
+               and (r["rep"], r["plan_type"], r["method"]) not in seen]
+        with path.open("w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=FIELDS)
+            w.writeheader()
+            w.writerows({k: r.get(k) for k in FIELDS} for r in old + new)
+    LEGACY.unlink()
+    print(f"Moved {len(keep)} earlier fits into one file per scenario"
+          + ("" if has_version else f"; dropped {len(rows) - len(keep)} old V2 fits to refit them") + ".")
 
 
-def done_keys():
-    if not FITS.exists():
-        return set()
-    with FITS.open() as f:
-        return {(r["scenario"], r["rep"], r["plan_type"], r["method"])
-                for r in csv.DictReader(f)}
+def done_keys(scenarios=("A", "B")):
+    keys = set()
+    for scen in scenarios:
+        path = fits_path(scen)
+        if path.exists():
+            with path.open() as f:
+                keys |= {(r["scenario"], r["rep"], r["plan_type"], r["method"])
+                         for r in csv.DictReader(f)}
+    return keys
 
 
 def append(row):
-    new = not FITS.exists()
-    with FITS.open("a", newline="") as f:
+    path = fits_path(row["scenario"])
+    new = not path.exists()
+    with path.open("a", newline="") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         if new:
             w.writeheader()
@@ -124,7 +147,7 @@ def append(row):
 def run(scale=1.0, scenarios=("A", "B")):
     OUT.mkdir(exist_ok=True)
     migrate()
-    done = done_keys()
+    done = done_keys(scenarios)
     reps = {m: max(1, int(r * scale)) for m, r in METHODS.items()}
     total = sum(len(scenarios) * reps[m] * len(PLANS) for m in METHODS
                 if m not in ("chao2", "loglinear"))
@@ -179,8 +202,14 @@ def num(x):
 
 
 def summarise():
-    with FITS.open() as f:
-        rows = list(csv.DictReader(f))
+    rows = []
+    for scen in ("A", "B"):
+        if fits_path(scen).exists():
+            with fits_path(scen).open() as f:
+                rows += list(csv.DictReader(f))
+    if not rows:
+        print("No fits found yet.")
+        return
     L = ["Final simulation. cover95: interval holds the truth; a failed estimate or",
          "'not enough evidence' counts as a miss. Unsafe = stops with under 80% found;",
          "missed = plans with 80%+ found where the rule did not stop.", ""]
@@ -237,7 +266,7 @@ def summarise():
             w.writeheader()
             w.writerows(data)
     draw(cov_chart, dec_chart)
-    print("Saved results/07_sim_fits.csv, 07_sim_summary.txt, 07_sim_coverage.png, "
+    print("Saved results/07_sim_summary.txt, 07_sim_coverage.png, "
           "07_sim_decisions.png")
 
 
@@ -322,11 +351,13 @@ def draw(cov_chart, dec_chart):
 
 
 if __name__ == "__main__":
-    quick = "--quick" in sys.argv
     scen = ("A", "B")
     if "--scenario" in sys.argv:
         scen = (sys.argv[sys.argv.index("--scenario") + 1].upper(),)
-    if quick:
-        FITS = OUT / "07_sim_fits_quick.csv"
-    run(scale=0.02 if quick else 1.0, scenarios=scen)
-    summarise()
+    if "--quick" in sys.argv:
+        PREFIX = "07_quick_fits"
+        LEGACY = OUT / "07_quick_fits_legacy_unused.csv"
+    if "--summary-only" not in sys.argv:
+        run(scale=0.02 if "--quick" in sys.argv else 1.0, scenarios=scen)
+    if "--no-summary" not in sys.argv:
+        summarise()

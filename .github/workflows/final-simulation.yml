@@ -1,0 +1,74 @@
+# Final simulation of Paper A (analysis plan, Step 7), run on GitHub's servers.
+# Scenarios A and B run side by side; each job saves its fits even if it is
+# cut short, and the last job writes the summary and charts and commits them.
+# Start it from the repository's Actions tab: "Final simulation" > "Run workflow".
+# Running it again resumes from the fits already committed.
+name: Final simulation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [A, B]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install the locked package versions
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lock.txt || pip install -r requirements.txt
+          pip freeze > results-env-${{ matrix.scenario }}.txt
+      - name: Run scenario ${{ matrix.scenario }}
+        run: python scripts/07_final_simulation.py --scenario ${{ matrix.scenario }} --no-summary
+      - name: Save the fits, even if the run was cut short
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fits-${{ matrix.scenario }}
+          path: |
+            results/07_sim_fits_${{ matrix.scenario }}.csv
+            results-env-${{ matrix.scenario }}.txt
+
+  summarise:
+    needs: simulate
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install the locked package versions
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lock.txt || pip install -r requirements.txt
+      - name: Collect the fits of both scenarios
+        uses: actions/download-artifact@v4
+        with:
+          pattern: fits-*
+          merge-multiple: true
+          path: downloaded
+      - name: Summarise and draw the charts
+        run: |
+          cp downloaded/07_sim_fits_*.csv results/ 2>/dev/null || true
+          rm -f results/07_sim_fits.csv
+          python scripts/07_final_simulation.py --summary-only | tee results/07_sim_console.txt
+      - name: Commit the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898741+github-actions[bot]@users.noreply.github.com"
+          git add -A results/
+          git commit -m "Step 7: final simulation results (GitHub Actions run ${{ github.run_id }})" || echo "Nothing new to commit"
+          git pull --rebase
+          git push

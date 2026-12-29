@@ -18,7 +18,7 @@ planted flaws (`known=`).
 | 5 | `python scripts/05_corrected_dev.py` | `results/05_dev_*` (corrected model on the development repositories, about 40 minutes) |
 | 5b | `python scripts/05b_inspect_stops.py` | `results/05b_stops.*` (which plans the corrected model stopped on) |
 | 6 | `python scripts/06_variants_dev.py` | `results/06_dev_*` (V1 wider prior, V2 plus known flaws; about 70 minutes) |
-| 7 | `python scripts/07_final_simulation.py --scenario A`, then `--scenario B` | `results/07_sim_*` (final simulation with the locked methods; about 2.5 hours per scenario) |
+| 7 | GitHub Actions: **Final simulation** workflow (or `python scripts/07_final_simulation.py --scenario A`) | `results/07_sim_*` (final simulation with the locked methods; scenarios A and B run side by side, about 2.5 hours) |
 
 ## Requirements
 
