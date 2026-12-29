@@ -1,0 +1,47 @@
+Development repositories (curl, pearweb): corrected-model variants
+cover95 counts a failed estimate as a miss. stops / unsafe use plans with 3+ scans.
+
+Condition: context
+  plan                 variant    n  actual  cover95  failed  med.err med.width
+  1 model x 4 scans    V0        20     43%      85%     15%     -11%      2.67
+  1 model x 4 scans    V1        20     43%      85%     15%      +0%      2.33
+  1 model x 4 scans    V2        20     43%      95%      0%    +105%      2.80
+  4 models x 1 scan    V0        40     47%      88%     10%     -33%      0.90
+  4 models x 1 scan    V1        40     47%      75%     10%     -22%      1.16
+  4 models x 1 scan    V2        40     47%     100%      0%      +0%      2.10
+  2 models x 2 scans   V0        40     49%      90%     10%     -22%      1.60
+  2 models x 2 scans   V1        40     49%      90%     10%     -11%      1.56
+  2 models x 2 scans   V2        40     49%     100%      0%     +28%      2.50
+  10 models x 4 scans  V0         2     80%      50%      0%     -20%      0.27
+  10 models x 4 scans  V1         2     80%      50%      0%     -14%      0.43
+  10 models x 4 scans  V2         2     80%     100%      0%      -4%      0.58
+
+Condition: no-context
+  plan                 variant    n  actual  cover95  failed  med.err med.width
+  1 model x 4 scans    V0        20     40%      85%     15%     -33%      2.33
+  1 model x 4 scans    V1        20     40%      85%     15%     -11%      2.30
+  1 model x 4 scans    V2        20     40%     100%      0%     +94%      2.80
+  4 models x 1 scan    V0        40     49%      90%      8%     -33%      0.90
+  4 models x 1 scan    V1        40     49%      80%      8%     -22%      1.33
+  4 models x 1 scan    V2        40     49%     100%      0%     +21%      2.16
+  2 models x 2 scans   V0        40     49%      95%      5%     -22%      1.22
+  2 models x 2 scans   V1        40     49%      95%      5%     -16%      1.42
+  2 models x 2 scans   V2        40     49%     100%      0%     +33%      2.68
+  10 models x 4 scans  V0         2     74%     100%      0%     -21%      0.41
+  10 models x 4 scans  V1         2     74%     100%      0%     -21%      0.47
+  10 models x 4 scans  V2         2     74%     100%      0%     -11%      0.72
+
+Stopping: when each rule says stop, how much had really been found?
+  condition  rule            plans  stops  unsafe  med. found at stop
+  context    no_new_finding    102    64%   61/65                 67%
+  context    vsat_rule         102     7%     6/7                 67%
+  context    V0                 91     3%     2/3                 60%
+  context    V1                 91     1%     1/1                 60%
+  context    V2                102     0%     0/0                   -
+  no-context no_new_finding    102    70%   65/71                 60%
+  no-context vsat_rule         102    17%   16/17                 67%
+  no-context V0                 94     9%     7/8                 67%
+  no-context V1                 94     1%     0/1                 89%
+  no-context V2                102     1%     0/1                 89%
+
+Variants: largest R-hat 1.021; fits above 1.01: 19 of 389
