@@ -9,6 +9,8 @@ The analysis plan is fixed before the full analysis and registered on OSF.
 | --- | --- | --- |
 | 0 | `bash scripts/00_get_data.sh` | HoF-Bench at commit ddc5eb8 in `data/raw/` |
 | 1 | `python scripts/01_check_data.py` | `results/01_data_summary.json` |
+| — | `python tests/test_estimators.py` | checks the estimators on hand-worked cases |
+| 2 | `python scripts/02_standard_estimators.py` | `results/02_dev_*.csv`, `results/02_ratio_calibration.json` |
 
 ## Data
 
