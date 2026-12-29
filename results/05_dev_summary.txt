@@ -1,0 +1,52 @@
+Development repositories (curl, pearweb), real data
+cover95: share of plans whose 95% interval holds the true total;
+a failed estimate counts as a miss (plan, Section 5). Jackknife 2 has no interval.
+
+Condition: context
+  plan                 method        n  actual  cover95  failed  med.err med.width
+  1 model x 4 scans    chao2        20     43%      60%     15%     -33%      0.74
+  1 model x 4 scans    jackknife2   20     43%        -     15%     -24%         -
+  1 model x 4 scans    loglinear    20     43%      40%     25%     -33%     44.30
+  1 model x 4 scans    corrected    20     43%      85%     15%     -11%      2.67
+  4 models x 1 scan    chao2        40     47%      68%     10%     -28%      0.74
+  4 models x 1 scan    jackknife2   40     47%        -     10%     -23%         -
+  4 models x 1 scan    loglinear    40     47%      30%     38%     -21%      0.27
+  4 models x 1 scan    corrected    40     47%      88%     10%     -33%      0.90
+  2 models x 2 scans   chao2        40     49%      60%     10%     -33%      0.81
+  2 models x 2 scans   jackknife2   40     49%        -     10%     -27%         -
+  2 models x 2 scans   loglinear    40     49%      38%     35%     -28%      0.58
+  2 models x 2 scans   corrected    40     49%      90%     10%     -22%      1.60
+  10 models x 4 scans  chao2         2     80%      50%      0%     -20%      0.00
+  10 models x 4 scans  jackknife2    2     80%        -      0%      -9%         -
+  10 models x 4 scans  loglinear     2     80%       0%      0%     -13%      0.86
+  10 models x 4 scans  corrected     2     80%      50%      0%     -20%      0.27
+
+Condition: no-context
+  plan                 method        n  actual  cover95  failed  med.err med.width
+  1 model x 4 scans    chao2        20     40%      25%     15%     -43%      0.00
+  1 model x 4 scans    jackknife2   20     40%        -     15%     -33%         -
+  1 model x 4 scans    loglinear    20     40%       5%     30%     -33%      0.06
+  1 model x 4 scans    corrected    20     40%      85%     15%     -33%      2.33
+  4 models x 1 scan    chao2        40     49%      62%      8%     -31%      0.70
+  4 models x 1 scan    jackknife2   40     49%        -      8%     -27%         -
+  4 models x 1 scan    loglinear    40     49%      30%     40%     -22%      1.44
+  4 models x 1 scan    corrected    40     49%      90%      8%     -33%      0.90
+  2 models x 2 scans   chao2        40     49%      52%      5%     -33%      0.43
+  2 models x 2 scans   jackknife2   40     49%        -      5%     -32%         -
+  2 models x 2 scans   loglinear    40     49%      22%     32%     -22%      0.76
+  2 models x 2 scans   corrected    40     49%      95%      5%     -22%      1.22
+  10 models x 4 scans  chao2         2     74%      50%      0%     -23%      0.41
+  10 models x 4 scans  jackknife2    2     74%        -      0%     -21%         -
+  10 models x 4 scans  loglinear     2     74%     100%      0%     -20%      0.92
+  10 models x 4 scans  corrected     2     74%     100%      0%     -21%      0.41
+
+Stopping: when each rule says stop, how much had really been found?
+  condition  rule            plans  stops  unsafe  med. found at stop
+  context    no_new_finding    102    64%   61/65                 67%
+  context    vsat_rule         102     7%     6/7                 67%
+  context    corrected          91     3%     2/3                 60%
+  no-context no_new_finding    102    70%   65/71                 60%
+  no-context vsat_rule         102    17%   16/17                 67%
+  no-context corrected          94     9%     7/8                 67%
+
+Corrected model: largest R-hat 1.016; fits above 1.01: 2 of 185
