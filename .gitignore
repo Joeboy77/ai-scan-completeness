@@ -1,0 +1,7 @@
+# Raw data is downloaded by scripts/00_get_data.sh at a pinned commit,
+# so it is not stored in this repository.
+data/raw/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/

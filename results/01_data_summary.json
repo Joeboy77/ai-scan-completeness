@@ -1,0 +1,190 @@
+{
+  "benchmark_repos": {
+    "openemr": {
+      "language": "PHP",
+      "cves": 12,
+      "cve_years": [
+        "2026"
+      ]
+    },
+    "wekan": {
+      "language": "JavaScript",
+      "cves": 24,
+      "cve_years": [
+        "2026"
+      ]
+    },
+    "openssl": {
+      "language": "C",
+      "cves": 22,
+      "cve_years": [
+        "2025",
+        "2026"
+      ]
+    },
+    "curl": {
+      "language": "C",
+      "cves": 10,
+      "cve_years": [
+        "2025",
+        "2026"
+      ]
+    },
+    "gnutls": {
+      "language": "C",
+      "cves": 8,
+      "cve_years": [
+        "2025",
+        "2026"
+      ]
+    },
+    "pearweb": {
+      "language": "PHP",
+      "cves": 9,
+      "cve_years": [
+        "2026"
+      ]
+    },
+    "fogproject": {
+      "language": "PHP",
+      "cves": 5,
+      "cve_years": [
+        "2026"
+      ]
+    },
+    "httpd": {
+      "language": "C",
+      "cves": 5,
+      "cve_years": [
+        "2025",
+        "2026"
+      ]
+    }
+  },
+  "dev_repos": [
+    "curl",
+    "pearweb"
+  ],
+  "test_repos": [
+    "fogproject",
+    "gnutls",
+    "httpd",
+    "openemr",
+    "openssl",
+    "wekan"
+  ],
+  "conditions": {
+    "context": {
+      "rows": 3800,
+      "models": 10,
+      "runs_per_model": [
+        4
+      ],
+      "cves": 95,
+      "found_by_any_run": 84,
+      "never_found": 11,
+      "per_repo": {
+        "curl": {
+          "cves": 10,
+          "found_by_any": 6
+        },
+        "fogproject": {
+          "cves": 5,
+          "found_by_any": 4
+        },
+        "gnutls": {
+          "cves": 8,
+          "found_by_any": 8
+        },
+        "httpd": {
+          "cves": 5,
+          "found_by_any": 3
+        },
+        "openemr": {
+          "cves": 12,
+          "found_by_any": 11
+        },
+        "openssl": {
+          "cves": 22,
+          "found_by_any": 19
+        },
+        "pearweb": {
+          "cves": 9,
+          "found_by_any": 9
+        },
+        "wekan": {
+          "cves": 24,
+          "found_by_any": 24
+        }
+      },
+      "model_names": [
+        "deepseek/deepseek-v4-flash",
+        "google/gemini-2.5-flash",
+        "google/gemini-3.5-flash",
+        "gpt-5.4-mini",
+        "gpt-5.4-nano",
+        "gpt-5.6-luna",
+        "mistralai/mistral-small-2603",
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+        "qwen/qwen3.6-35b-a3b"
+      ]
+    },
+    "no-context": {
+      "rows": 3800,
+      "models": 10,
+      "runs_per_model": [
+        4
+      ],
+      "cves": 95,
+      "found_by_any_run": 79,
+      "never_found": 16,
+      "per_repo": {
+        "curl": {
+          "cves": 10,
+          "found_by_any": 6
+        },
+        "fogproject": {
+          "cves": 5,
+          "found_by_any": 4
+        },
+        "gnutls": {
+          "cves": 8,
+          "found_by_any": 6
+        },
+        "httpd": {
+          "cves": 5,
+          "found_by_any": 3
+        },
+        "openemr": {
+          "cves": 12,
+          "found_by_any": 11
+        },
+        "openssl": {
+          "cves": 22,
+          "found_by_any": 18
+        },
+        "pearweb": {
+          "cves": 9,
+          "found_by_any": 8
+        },
+        "wekan": {
+          "cves": 24,
+          "found_by_any": 23
+        }
+      },
+      "model_names": [
+        "deepseek/deepseek-v4-flash",
+        "google/gemini-2.5-flash",
+        "google/gemini-3.5-flash",
+        "gpt-5.4-mini",
+        "gpt-5.4-nano",
+        "gpt-5.6-luna",
+        "mistralai/mistral-small-2603",
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+        "qwen/qwen3.6-35b-a3b"
+      ]
+    }
+  }
+}
