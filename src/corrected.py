@@ -37,7 +37,7 @@ def counts_matrix(found_sets, scan_models):
 
 
 def fit(found_sets, scan_models, draws=2000, tune=2000, chains=4,
-        seed=SEED, progressbar=False):
+        seed=SEED, progressbar=False, target_accept=0.95):
     import pymc as pm
     import pytensor.tensor as pt
 
@@ -74,7 +74,8 @@ def fit(found_sets, scan_models, draws=2000, tune=2000, chains=4,
         except ImportError:
             sampler = "pymc"
         idata = pm.sample(draws=draws, tune=tune, chains=chains, random_seed=seed,
-                          nuts_sampler=sampler, progressbar=progressbar)
+                          nuts_sampler=sampler, progressbar=progressbar,
+                          target_accept=target_accept)
     post = idata.posterior
     p = post["p_real"].values.reshape(-1, M)[:, ~seen]
     rng = np.random.default_rng(seed)
