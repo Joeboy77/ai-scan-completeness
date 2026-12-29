@@ -14,6 +14,7 @@ The analysis plan is fixed before the full analysis and registered on OSF.
 | 3 | `python scripts/03_more_baselines.py` | `results/03_dev_*` (log-linear, stopping rules, chart) |
 | 4 | `python scripts/04_simulation.py` | `results/04_sim_*` (corrected model on simulated data, about 20 minutes) |
 | 5 | `python scripts/05_corrected_dev.py` | `results/05_dev_*` (corrected model on the development repositories, about 40 minutes) |
+| 5b | `python scripts/05b_inspect_stops.py` | `results/05b_stops.*` (which plans the corrected model stopped on) |
 
 ## Requirements
 

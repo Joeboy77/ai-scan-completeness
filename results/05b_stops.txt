@@ -1,0 +1,21 @@
+Every plan where the corrected model said stop
+
+condition  repo     plan                 found truth  estimate     interval  safe?  models (family)
+context    curl     10 models x 4 scans      6    10         6       [6, 8]     NO  all 10 models
+context    pearweb  4 models x 1 scan        5     9         5       [5, 8]     NO  gemini-3.5-flash (Google), gpt-5.6-luna (OpenAI), gpt-oss-120b (OpenAI), qwen3.6-35b-a3b (Qwen)
+context    pearweb  10 models x 4 scans      9     9         9      [9, 12]    yes  all 10 models
+no-context pearweb  4 models x 1 scan        6     9         6       [6, 8]     NO  gpt-5.4-nano (OpenAI), gpt-oss-120b (OpenAI), gpt-oss-20b (OpenAI), qwen3.6-35b-a3b (Qwen)
+no-context pearweb  4 models x 1 scan        6     9         6       [6, 9]     NO  gemini-3.5-flash (Google), gpt-5.4-nano (OpenAI), gpt-oss-120b (OpenAI), gpt-oss-20b (OpenAI)
+no-context pearweb  4 models x 1 scan        6     9         6       [6, 9]     NO  deepseek-v4-flash (DeepSeek), gemini-3.5-flash (Google), gpt-5.4-mini (OpenAI), gpt-oss-120b (OpenAI)
+no-context pearweb  4 models x 1 scan        6     9         6       [6, 9]     NO  gpt-5.4-mini (OpenAI), gpt-5.4-nano (OpenAI), mistral-small-2603 (Mistral), qwen3.6-35b-a3b (Qwen)
+no-context pearweb  4 models x 1 scan        6     9         6       [6, 9]     NO  deepseek-v4-flash (DeepSeek), gemini-3.5-flash (Google), mistral-small-2603 (Mistral), qwen3.6-35b-a3b (Qwen)
+no-context pearweb  4 models x 1 scan        7     9         7      [7, 10]     NO  gemini-3.5-flash (Google), gpt-5.4-mini (OpenAI), gpt-5.6-luna (OpenAI), gpt-oss-120b (OpenAI)
+no-context pearweb  4 models x 1 scan        6     9         6       [6, 9]     NO  gemini-3.5-flash (Google), mistral-small-2603 (Mistral), gpt-oss-120b (OpenAI), qwen3.6-35b-a3b (Qwen)
+no-context pearweb  10 models x 4 scans      8     9         8      [8, 10]    yes  all 10 models
+
+Do stops come from plans of related models?
+  plan type             plans with related models  among all plans  among stops  among unsafe stops
+  4 models x 1 scan                                          64/80          6/8                 6/8
+  2 models x 2 scans                                         20/80          0/0                 0/0
+
+Stops by repository: curl NO: 1, pearweb NO: 8, pearweb yes: 2
