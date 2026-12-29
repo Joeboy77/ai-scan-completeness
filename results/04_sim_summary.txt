@@ -1,0 +1,25 @@
+Simulation: share of plans whose 95% interval holds the true total
+(a method that gives no interval counts as a miss)
+
+  scenario       plan                 method       n  cover95  med.err med.width unsafe stop
+  A: model holds 1 model x 4 scans    chao2       20      60%     -27%      0.83           -
+  A: model holds 1 model x 4 scans    loglinear   20      50%     -22%      5.26           -
+  A: model holds 1 model x 4 scans    corrected   20     100%      -4%      2.25         0/1
+  A: model holds 4 models x 1 scan    chao2       20      85%     -15%      0.82           -
+  A: model holds 4 models x 1 scan    loglinear   20      55%     -25%      0.63           -
+  A: model holds 4 models x 1 scan    corrected   20     100%     -13%      0.90         0/0
+  A: model holds 10 models x 4 scans  chao2       20      55%      +0%      0.00           -
+  A: model holds 10 models x 4 scans  loglinear   20      30%      +4%      0.41           -
+  A: model holds 10 models x 4 scans  corrected   20      95%      +0%      0.24        0/15
+
+  B: hidden group 1 model x 4 scans    chao2       20      40%     -51%      0.40           -
+  B: hidden group 1 model x 4 scans    loglinear   20      40%     -50%      1.07           -
+  B: hidden group 1 model x 4 scans    corrected   20     100%     -40%      1.60         0/0
+  B: hidden group 4 models x 1 scan    chao2       20      75%     -31%      0.83           -
+  B: hidden group 4 models x 1 scan    loglinear   20      50%     -31%      0.85           -
+  B: hidden group 4 models x 1 scan    corrected   20      90%     -29%      0.78         0/0
+  B: hidden group 10 models x 4 scans  chao2       20      25%     -15%      0.00           -
+  B: hidden group 10 models x 4 scans  loglinear   20      40%     -14%      0.27           -
+  B: hidden group 10 models x 4 scans  corrected   20      55%     -16%      0.20        6/19
+
+Corrected model checks: largest R-hat 1.020 (fits above 1.01: 11 of 120); most draws at the padding ceiling in any fit: 2.4%

@@ -49,8 +49,24 @@ def _poisson_irls(X, y):
     return beta, cov, ll
 
 
+MAX_LISTS = 10  # 2^10 - 1 = 1,023 capture histories at most
+
+
 def fit(found_sets, scan_models):
-    """found_sets: list of sets per scan; scan_models: model name per scan."""
+    """found_sets: list of sets per scan; scan_models: model name per scan.
+
+    With more than MAX_LISTS scans the table of capture histories grows too
+    large (2^40 rows for 40 scans), so each model's scans are merged into one
+    list (a flaw counts as found if any of that model's scans found it).
+    """
+    if len(found_sets) > MAX_LISTS:
+        merged = {}
+        for fs, mdl in zip(found_sets, scan_models):
+            merged.setdefault(mdl, set()).update(fs)
+        scan_models = list(merged)
+        found_sets = [merged[m] for m in scan_models]
+        if len(found_sets) > MAX_LISTS:
+            return {"est": None, "lo": None, "hi": None, "model": "too many lists"}
     keep = [k for k, s in enumerate(found_sets) if s]
     sets = [found_sets[k] for k in keep]
     names = [scan_models[k] for k in keep]

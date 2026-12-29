@@ -1,6 +1,9 @@
-# Step 1 needs only the Python standard library.
-# Later steps add these; versions are frozen into requirements-lock.txt.
+# Steps 0 to 2 need only the Python standard library.
+# Exact versions used for the reported results: requirements-lock.txt
 numpy
 pandas
 scipy
 matplotlib
+pymc
+nutpie
+arviz

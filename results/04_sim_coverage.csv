@@ -1,0 +1,19 @@
+scenario,plan_type,method,coverage,n
+A: model holds,1 model x 4 scans,chao2,0.6,20
+A: model holds,1 model x 4 scans,loglinear,0.5,20
+A: model holds,1 model x 4 scans,corrected,1,20
+A: model holds,4 models x 1 scan,chao2,0.85,20
+A: model holds,4 models x 1 scan,loglinear,0.55,20
+A: model holds,4 models x 1 scan,corrected,1,20
+A: model holds,10 models x 4 scans,chao2,0.55,20
+A: model holds,10 models x 4 scans,loglinear,0.3,20
+A: model holds,10 models x 4 scans,corrected,0.95,20
+B: hidden group,1 model x 4 scans,chao2,0.4,20
+B: hidden group,1 model x 4 scans,loglinear,0.4,20
+B: hidden group,1 model x 4 scans,corrected,1,20
+B: hidden group,4 models x 1 scan,chao2,0.75,20
+B: hidden group,4 models x 1 scan,loglinear,0.5,20
+B: hidden group,4 models x 1 scan,corrected,0.9,20
+B: hidden group,10 models x 4 scans,chao2,0.25,20
+B: hidden group,10 models x 4 scans,loglinear,0.4,20
+B: hidden group,10 models x 4 scans,corrected,0.55,20
