@@ -8,7 +8,8 @@ DEV_REPOS = ("curl", "pearweb")  # fixed in the analysis plan, seed 20261229
 
 
 def load_scans(condition, match="strict"):
-    """Returns {repo: {"truth": n_cves, "scans": {(model, run): set(task_ids)}}}."""
+    """Returns {repo: {"truth": n_cves, "tasks": [task_ids],
+                     "scans": {(model, run): set(task_ids)}}}."""
     col = {"strict": "strict_detected", "partial": "partial_detected"}[match]
     path = RAW / "results/summaries" / condition / "detection_matrix.csv"
     repos = defaultdict(lambda: {"tasks": set(), "scans": defaultdict(set)})
@@ -20,5 +21,6 @@ def load_scans(condition, match="strict"):
             rep["scans"][key]  # make sure every scan exists, even if empty
             if r[col] == "1":
                 rep["scans"][key].add(r["task_id"])
-    return {name: {"truth": len(v["tasks"]), "scans": dict(v["scans"])}
+    return {name: {"truth": len(v["tasks"]), "tasks": sorted(v["tasks"]),
+                   "scans": dict(v["scans"])}
             for name, v in repos.items()}

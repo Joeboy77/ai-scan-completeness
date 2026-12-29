@@ -13,6 +13,12 @@ For flaw i and model j, s_ij is how many of model j's K_j scans found flaw i.
 The total is the number of rows with z_i = 1. The Beta-Binomial is used in
 closed form, and z is summed out, so the sampler sees only continuous
 parameters.
+
+Options tested in Step 6:
+  sd_beta_scale  scale of the HalfNormal prior on the spread of difficulty
+  known          flaws known to exist before scanning (anchors, such as
+                 planted flaws); their rows have z = 1 even if no scan
+                 found them, which tells the model hard flaws exist
 """
 import numpy as np
 
@@ -21,12 +27,12 @@ MIN_EXTRA = 30       # but always at least 30 extra rows
 SEED = 20261229
 
 
-def counts_matrix(found_sets, scan_models):
-    """Rows: flaws found (any order). Columns: distinct models.
-    Returns (s, K, model_names)."""
+def counts_matrix(found_sets, scan_models, known=()):
+    """Rows: flaws found, plus any flaws known to exist (anchors), found or
+    not. Columns: distinct models. Returns (s, K, model_names)."""
     names = sorted(set(scan_models))
     K = np.array([scan_models.count(n) for n in names])
-    flaws = sorted(set().union(*found_sets), key=str) if found_sets else []
+    flaws = sorted(set().union(*found_sets, set(known)), key=str)
     s = np.zeros((len(flaws), len(names)), dtype=int)
     idx = {f: i for i, f in enumerate(flaws)}
     for fs, mdl in zip(found_sets, scan_models):
@@ -37,12 +43,13 @@ def counts_matrix(found_sets, scan_models):
 
 
 def fit(found_sets, scan_models, draws=2000, tune=2000, chains=4,
-        seed=SEED, progressbar=False, target_accept=0.95):
+        seed=SEED, progressbar=False, target_accept=0.95,
+        sd_beta_scale=1.0, known=None):
     import pymc as pm
     import pytensor.tensor as pt
 
-    s_obs, K, _ = counts_matrix(found_sets, scan_models)
-    S, J = s_obs.shape
+    s_obs, K, _ = counts_matrix(found_sets, scan_models, known or ())
+    S, J = s_obs.shape  # S counts flaws found plus anchors not found
     if S == 0:
         return {"est": None, "lo": None, "hi": None, "status": "nothing found"}
     M = max(AUGMENT * S, S + MIN_EXTRA)
@@ -54,7 +61,7 @@ def fit(found_sets, scan_models, draws=2000, tune=2000, chains=4,
     with pm.Model() as model:
         mu_t = pm.Normal("mu_theta", 0.0, 1.0)
         sd_t = pm.HalfNormal("sd_theta", 1.0)
-        sd_b = pm.HalfNormal("sd_beta", 1.0)
+        sd_b = pm.HalfNormal("sd_beta", sd_beta_scale)
         kappa = pm.HalfNormal("kappa", 5.0)
         psi = pm.Uniform("psi", 0.0, 1.0)
         theta = pm.Deterministic("theta", mu_t + sd_t * pm.Normal("theta_raw", 0, 1, shape=J))
@@ -82,9 +89,10 @@ def fit(found_sets, scan_models, draws=2000, tune=2000, chains=4,
     N = S + (rng.random(p.shape) < p).sum(axis=1)
     import arviz as az
     summ = az.summary(idata, var_names=["mu_theta", "sd_theta", "sd_beta", "kappa", "psi"])
+    found = len(set().union(*found_sets))  # anchors no scan found do not count
     return {"est": float(np.median(N)), "lo": float(np.quantile(N, 0.025)),
             "hi": float(np.quantile(N, 0.975)),
-            "p_stop80": float(np.mean(S / N >= 0.80)),
+            "p_stop80": float(np.mean(found / N >= 0.80)),
             "at_ceiling": float(np.mean(N >= M)),
             "kappa": float(post["kappa"].values.mean()),
             "max_rhat": float(summ["r_hat"].max()),
