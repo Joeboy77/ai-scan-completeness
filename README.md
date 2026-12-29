@@ -2,6 +2,8 @@
 
 Analysis code for Paper A (in preparation).
 The analysis plan is fixed before the full analysis and registered on OSF.
+Main method: V1 (src/corrected.py defaults). Secondary method: V2, V1 told about
+planted flaws (`known=`).
 
 ## Run order
 
@@ -16,6 +18,7 @@ The analysis plan is fixed before the full analysis and registered on OSF.
 | 5 | `python scripts/05_corrected_dev.py` | `results/05_dev_*` (corrected model on the development repositories, about 40 minutes) |
 | 5b | `python scripts/05b_inspect_stops.py` | `results/05b_stops.*` (which plans the corrected model stopped on) |
 | 6 | `python scripts/06_variants_dev.py` | `results/06_dev_*` (V1 wider prior, V2 plus known flaws; about 70 minutes) |
+| 7 | `python scripts/07_final_simulation.py --scenario A`, then `--scenario B` | `results/07_sim_*` (final simulation with the locked methods; about 2.5 hours per scenario) |
 
 ## Requirements
 

@@ -14,16 +14,27 @@ The total is the number of rows with z_i = 1. The Beta-Binomial is used in
 closed form, and z is summed out, so the sampler sees only continuous
 parameters.
 
-Options tested in Step 6:
-  sd_beta_scale  scale of the HalfNormal prior on the spread of difficulty
-  known          flaws known to exist before scanning (anchors, such as
-                 planted flaws); their rows have z = 1 even if no scan
-                 found them, which tells the model hard flaws exist
+Locked settings (analysis plan, Sections 4 and 9):
+  sd_beta_scale  2.5  spread-of-difficulty prior HalfNormal(2.5)   (V1, main method)
+  known          flaws known to exist before scanning (planted flaws). Their
+                 rows have z = 1 even if no scan found them. Used only by the
+                 secondary method V2.
+  padding        10 x the known rows, and at least 60 extra rows
+
+Every fit gives one of three answers (analysis plan, Section 4):
+  "not enough evidence"  the upper end of the 95% interval reaches 90% of the
+                         padding ceiling: the data say little and the size of
+                         the padding, not the data, would set the number
+  "stop"                 P(completeness >= 80%) >= 0.90
+  "continue"             otherwise
 """
 import numpy as np
 
-AUGMENT = 5          # pad the flaw list to 5 x the number found (plan, Sec. 4)
-MIN_EXTRA = 30       # but always at least 30 extra rows
+AUGMENT = 10         # pad the flaw list to 10 x the known rows (plan, Sec. 4)
+MIN_EXTRA = 60       # but always at least 60 extra rows
+CEILING_SHARE = 0.90 # upper bound at or above 90% of the padding: not enough evidence
+STOP_TARGET = 0.80   # completeness the stop rule aims for
+STOP_PROB = 0.90     # how sure the model must be
 SEED = 20261229
 
 
@@ -44,14 +55,15 @@ def counts_matrix(found_sets, scan_models, known=()):
 
 def fit(found_sets, scan_models, draws=2000, tune=2000, chains=4,
         seed=SEED, progressbar=False, target_accept=0.95,
-        sd_beta_scale=1.0, known=None):
+        sd_beta_scale=2.5, known=None):
     import pymc as pm
     import pytensor.tensor as pt
 
     s_obs, K, _ = counts_matrix(found_sets, scan_models, known or ())
     S, J = s_obs.shape  # S counts flaws found plus anchors not found
     if S == 0:
-        return {"est": None, "lo": None, "hi": None, "status": "nothing found"}
+        return {"est": None, "lo": None, "hi": None, "status": "nothing found",
+                "decision": "not enough evidence"}
     M = max(AUGMENT * S, S + MIN_EXTRA)
     s = np.zeros((M, J), dtype=int)
     s[:S] = s_obs
@@ -90,9 +102,16 @@ def fit(found_sets, scan_models, draws=2000, tune=2000, chains=4,
     import arviz as az
     summ = az.summary(idata, var_names=["mu_theta", "sd_theta", "sd_beta", "kappa", "psi"])
     found = len(set().union(*found_sets))  # anchors no scan found do not count
+    hi = float(np.quantile(N, 0.975))
+    p_stop = float(np.mean(found / N >= STOP_TARGET))
+    if hi >= CEILING_SHARE * M:
+        decision = "not enough evidence"
+    elif p_stop >= STOP_PROB:
+        decision = "stop"
+    else:
+        decision = "continue"
     return {"est": float(np.median(N)), "lo": float(np.quantile(N, 0.025)),
-            "hi": float(np.quantile(N, 0.975)),
-            "p_stop80": float(np.mean(found / N >= 0.80)),
+            "hi": hi, "p_stop80": p_stop, "decision": decision,
             "at_ceiling": float(np.mean(N >= M)),
             "kappa": float(post["kappa"].values.mean()),
             "max_rhat": float(summ["r_hat"].max()),

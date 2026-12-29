@@ -1,0 +1,38 @@
+Final simulation. cover95: interval holds the truth; a failed estimate or
+'not enough evidence' counts as a miss. Unsafe = stops with under 80% found;
+missed = plans with 80%+ found where the rule did not stop.
+
+  scenario plan                 method    n  cover95  answer  med.err med.width  stops    unsafe    missed
+  A      1 model x 4 scans    chao2     2     100%    100%     -38%      0.94      -         -         -
+  A      1 model x 4 scans    loglinear    2     100%    100%     -31%      3.49      -         -         -
+  A      1 model x 4 scans    V1        2     100%    100%      +7%      3.77     0%       0/0       0/0
+  A      1 model x 4 scans    V2k2      1       0%      0%        -         -     0%       0/0       0/0
+  A      1 model x 4 scans    V2k5      1       0%      0%        -         -     0%       0/0       0/0
+  A      4 models x 1 scan    chao2     2     100%    100%     -21%      1.04      -         -         -
+  A      4 models x 1 scan    loglinear    2      50%    100%     -31%      0.34      -         -         -
+  A      4 models x 1 scan    V1        2     100%    100%     -15%      1.18     0%       0/0       0/0
+  A      4 models x 1 scan    V2k2      1     100%    100%     +30%      2.40     0%       0/0       0/0
+  A      4 models x 1 scan    V2k5      1     100%    100%     +70%      3.20     0%       0/0       0/0
+  A      10 models x 4 scans  chao2     2       0%    100%      +3%      0.58      -         -         -
+  A      10 models x 4 scans  loglinear    2       0%    100%     +16%      1.06      -         -         -
+  A      10 models x 4 scans  V1        2     100%    100%      +7%      0.45    50%       0/1       1/2
+  A      10 models x 4 scans  V2k2      1     100%    100%     +10%      0.70     0%       0/0       1/1
+  A      10 models x 4 scans  V2k5      1     100%    100%     +10%      0.70     0%       0/0       1/1
+
+  B      1 model x 4 scans    chao2     2      50%    100%     -51%      0.56      -         -         -
+  B      1 model x 4 scans    loglinear    2      50%    100%      -7%     32.13      -         -         -
+  B      1 model x 4 scans    V1        2     100%    100%     -19%      2.66     0%       0/0       0/0
+  B      1 model x 4 scans    V2k2      1       0%      0%        -         -     0%       0/0       0/0
+  B      1 model x 4 scans    V2k5      1       0%      0%        -         -     0%       0/0       0/0
+  B      4 models x 1 scan    chao2     2      50%    100%      +1%      2.24      -         -         -
+  B      4 models x 1 scan    loglinear    2      50%    100%    +188%     85.38      -         -         -
+  B      4 models x 1 scan    V1        2     100%    100%     -12%      1.44     0%       0/0       0/0
+  B      4 models x 1 scan    V2k2      1     100%    100%     +20%      2.10     0%       0/0       0/0
+  B      4 models x 1 scan    V2k5      1     100%    100%     +30%      2.40     0%       0/0       0/0
+  B      10 models x 4 scans  chao2     2      50%    100%     -17%      0.16      -         -         -
+  B      10 models x 4 scans  loglinear    2       0%     50%     -14%      0.14      -         -         -
+  B      10 models x 4 scans  V1        2      50%    100%     -18%      0.08   100%       0/2       0/2
+  B      10 models x 4 scans  V2k2      1       0%    100%     -20%      0.00   100%       0/1       0/1
+  B      10 models x 4 scans  V2k5      1       0%    100%     -20%      0.00   100%       0/1       0/1
+
+Corrected model: largest R-hat 1.012; fits above 1.01: 1 of 24

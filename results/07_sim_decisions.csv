@@ -1,0 +1,73 @@
+scenario,plan_type,method,decision,share
+A,1 model x 4 scans,V1,stop (safe),0.0
+A,1 model x 4 scans,V1,stop (unsafe),0.0
+A,1 model x 4 scans,V1,continue,1.0
+A,1 model x 4 scans,V1,not enough evidence,0.0
+A,1 model x 4 scans,V2k2,stop (safe),0.0
+A,1 model x 4 scans,V2k2,stop (unsafe),0.0
+A,1 model x 4 scans,V2k2,continue,0.0
+A,1 model x 4 scans,V2k2,not enough evidence,1.0
+A,1 model x 4 scans,V2k5,stop (safe),0.0
+A,1 model x 4 scans,V2k5,stop (unsafe),0.0
+A,1 model x 4 scans,V2k5,continue,0.0
+A,1 model x 4 scans,V2k5,not enough evidence,1.0
+A,4 models x 1 scan,V1,stop (safe),0.0
+A,4 models x 1 scan,V1,stop (unsafe),0.0
+A,4 models x 1 scan,V1,continue,1.0
+A,4 models x 1 scan,V1,not enough evidence,0.0
+A,4 models x 1 scan,V2k2,stop (safe),0.0
+A,4 models x 1 scan,V2k2,stop (unsafe),0.0
+A,4 models x 1 scan,V2k2,continue,1.0
+A,4 models x 1 scan,V2k2,not enough evidence,0.0
+A,4 models x 1 scan,V2k5,stop (safe),0.0
+A,4 models x 1 scan,V2k5,stop (unsafe),0.0
+A,4 models x 1 scan,V2k5,continue,1.0
+A,4 models x 1 scan,V2k5,not enough evidence,0.0
+A,10 models x 4 scans,V1,stop (safe),0.5
+A,10 models x 4 scans,V1,stop (unsafe),0.0
+A,10 models x 4 scans,V1,continue,0.5
+A,10 models x 4 scans,V1,not enough evidence,0.0
+A,10 models x 4 scans,V2k2,stop (safe),0.0
+A,10 models x 4 scans,V2k2,stop (unsafe),0.0
+A,10 models x 4 scans,V2k2,continue,1.0
+A,10 models x 4 scans,V2k2,not enough evidence,0.0
+A,10 models x 4 scans,V2k5,stop (safe),0.0
+A,10 models x 4 scans,V2k5,stop (unsafe),0.0
+A,10 models x 4 scans,V2k5,continue,1.0
+A,10 models x 4 scans,V2k5,not enough evidence,0.0
+B,1 model x 4 scans,V1,stop (safe),0.0
+B,1 model x 4 scans,V1,stop (unsafe),0.0
+B,1 model x 4 scans,V1,continue,1.0
+B,1 model x 4 scans,V1,not enough evidence,0.0
+B,1 model x 4 scans,V2k2,stop (safe),0.0
+B,1 model x 4 scans,V2k2,stop (unsafe),0.0
+B,1 model x 4 scans,V2k2,continue,0.0
+B,1 model x 4 scans,V2k2,not enough evidence,1.0
+B,1 model x 4 scans,V2k5,stop (safe),0.0
+B,1 model x 4 scans,V2k5,stop (unsafe),0.0
+B,1 model x 4 scans,V2k5,continue,0.0
+B,1 model x 4 scans,V2k5,not enough evidence,1.0
+B,4 models x 1 scan,V1,stop (safe),0.0
+B,4 models x 1 scan,V1,stop (unsafe),0.0
+B,4 models x 1 scan,V1,continue,1.0
+B,4 models x 1 scan,V1,not enough evidence,0.0
+B,4 models x 1 scan,V2k2,stop (safe),0.0
+B,4 models x 1 scan,V2k2,stop (unsafe),0.0
+B,4 models x 1 scan,V2k2,continue,1.0
+B,4 models x 1 scan,V2k2,not enough evidence,0.0
+B,4 models x 1 scan,V2k5,stop (safe),0.0
+B,4 models x 1 scan,V2k5,stop (unsafe),0.0
+B,4 models x 1 scan,V2k5,continue,1.0
+B,4 models x 1 scan,V2k5,not enough evidence,0.0
+B,10 models x 4 scans,V1,stop (safe),1.0
+B,10 models x 4 scans,V1,stop (unsafe),0.0
+B,10 models x 4 scans,V1,continue,0.0
+B,10 models x 4 scans,V1,not enough evidence,0.0
+B,10 models x 4 scans,V2k2,stop (safe),1.0
+B,10 models x 4 scans,V2k2,stop (unsafe),0.0
+B,10 models x 4 scans,V2k2,continue,0.0
+B,10 models x 4 scans,V2k2,not enough evidence,0.0
+B,10 models x 4 scans,V2k5,stop (safe),1.0
+B,10 models x 4 scans,V2k5,stop (unsafe),0.0
+B,10 models x 4 scans,V2k5,continue,0.0
+B,10 models x 4 scans,V2k5,not enough evidence,0.0
