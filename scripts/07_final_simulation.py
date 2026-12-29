@@ -8,7 +8,8 @@ Methods:
   chao2, loglinear     baselines
   V1                   main method: corrected model, difficulty prior HalfNormal(2.5)
   V2k2, V2k5           secondary method: V1 told about 2 or 5 known (planted) flaws,
-                       drawn at random from the true flaws
+                       drawn at random from the true flaws and treated as a random
+                       ("marked") sample of all flaws
 Repetitions: 100 per scenario for the baselines and V1; 50 for V2k2 and V2k5.
 Draws: 2 chains x 1,000 after 1,000 warm-up, target acceptance 0.95 (as in Step 4;
 the real-data analysis uses 4 chains x 2,000).
@@ -58,7 +59,8 @@ LABELS = {"chao2": "Chao2", "loglinear": "Log-linear", "V1": "V1 (main)",
 COLORS = {"chao2": "#f47230", "loglinear": "#6a4ce2", "V1": "#257de0",
           "V2k2": "#00b894", "V2k5": "#f2a600"}
 STOP_TARGET = 0.80
-FIELDS = ["scenario", "rep", "truth", "plan_type", "method", "found", "anchors",
+V2_VERSION = "marked"  # V2 treats known flaws as a random ("marked") sample
+FIELDS = ["scenario", "rep", "truth", "plan_type", "method", "version", "found", "anchors",
           "true_completeness", "est", "lo", "hi", "rel_error", "covered", "rel_width",
           "interval_score", "decision", "status", "max_rhat", "seconds"]
 
@@ -83,6 +85,25 @@ def simulate(scenario, rep):
     return n, scans
 
 
+def migrate():
+    """Fits made before V2 treated known flaws as a random sample are kept for
+    the baselines and V1 (unchanged) and dropped for V2, which is refitted."""
+    if not FITS.exists():
+        return
+    with FITS.open() as f:
+        reader = csv.DictReader(f)
+        if "version" in (reader.fieldnames or []):
+            return
+        rows = list(reader)
+    keep = [{**r, "version": "1"} for r in rows if not r["method"].startswith("V2")]
+    with FITS.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w.writeheader()
+        w.writerows({k: r.get(k) for k in FIELDS} for r in keep)
+    print(f"Kept {len(keep)} earlier fits (baselines and V1); "
+          f"dropped {len(rows) - len(keep)} old V2 fits to refit them.")
+
+
 def done_keys():
     if not FITS.exists():
         return set()
@@ -102,6 +123,7 @@ def append(row):
 
 def run(scale=1.0, scenarios=("A", "B")):
     OUT.mkdir(exist_ok=True)
+    migrate()
     done = done_keys()
     reps = {m: max(1, int(r * scale)) for m, r in METHODS.items()}
     total = sum(len(scenarios) * reps[m] * len(PLANS) for m in METHODS
@@ -137,7 +159,9 @@ def run(scale=1.0, scenarios=("A", "B")):
                     s = score(r.get("est"), r.get("lo"), r.get("hi"), truth)
                     if r.get("decision") == "not enough evidence":
                         s["covered"] = 0  # a non-answer counts as a miss
-                    row = {**base, "method": method, "anchors": ";".join(map(str, anchors)),
+                    row = {**base, "method": method,
+                           "version": V2_VERSION if method.startswith("V2") else "1",
+                           "anchors": ";".join(map(str, anchors)),
                            "est": r.get("est"), "lo": r.get("lo"), "hi": r.get("hi"),
                            "decision": r.get("decision"), "status": r.get("status", "ok"),
                            "max_rhat": r.get("max_rhat"),

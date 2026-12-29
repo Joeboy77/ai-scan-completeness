@@ -17,8 +17,10 @@ parameters.
 Locked settings (analysis plan, Sections 4 and 9):
   sd_beta_scale  2.5  spread-of-difficulty prior HalfNormal(2.5)   (V1, main method)
   known          flaws known to exist before scanning (planted flaws). Their
-                 rows have z = 1 even if no scan found them. Used only by the
-                 secondary method V2.
+                 rows have z = 1 even if no scan found them, and they are
+                 treated as a random sample of all flaws ("marked"), so the
+                 share of them the scans recover informs the total. Used only
+                 by the secondary method V2.
   padding        10 x the known rows, and at least 60 extra rows
 
 Every fit gives one of three answers (analysis plan, Section 4):
@@ -50,7 +52,7 @@ def counts_matrix(found_sets, scan_models, known=()):
         j = names.index(mdl)
         for f in fs:
             s[idx[f], j] += 1
-    return s, K, names
+    return s, K, names, flaws
 
 
 def fit(found_sets, scan_models, draws=2000, tune=2000, chains=4,
@@ -59,7 +61,8 @@ def fit(found_sets, scan_models, draws=2000, tune=2000, chains=4,
     import pymc as pm
     import pytensor.tensor as pt
 
-    s_obs, K, _ = counts_matrix(found_sets, scan_models, known or ())
+    known = set(known or ())
+    s_obs, K, _, flaws = counts_matrix(found_sets, scan_models, known)
     S, J = s_obs.shape  # S counts flaws found plus anchors not found
     if S == 0:
         return {"est": None, "lo": None, "hi": None, "status": "nothing found",
@@ -69,6 +72,8 @@ def fit(found_sets, scan_models, draws=2000, tune=2000, chains=4,
     s[:S] = s_obs
     seen = np.zeros(M, dtype=bool)
     seen[:S] = True
+    marked = np.zeros(M, dtype=bool)  # rows of known (planted) flaws
+    marked[:S] = [f in known for f in flaws]
 
     with pm.Model() as model:
         mu_t = pm.Normal("mu_theta", 0.0, 1.0)
@@ -83,6 +88,14 @@ def fit(found_sets, scan_models, draws=2000, tune=2000, chains=4,
         b = (1 - mu) * kappa + 1e-9
         ll_cells = pm.logp(pm.BetaBinomial.dist(n=K[None, :], alpha=a, beta=b), s)
         ll_exist = pt.log(psi) + ll_cells.sum(axis=1)
+        if known:
+            # Known flaws are a random sample of all flaws ("marked", as in
+            # Lincoln-Petersen): each real flaw is a known one with chance
+            # alpha. Every known flaw is listed, so any other real flaw,
+            # found or not, is not a known one. This ties the share of known
+            # flaws the scans recover to the share of all flaws they recover.
+            alpha = pm.Beta("alpha", 1.0, 1.0)
+            ll_exist = ll_exist + pt.switch(marked, pt.log(alpha), pt.log1p(-alpha))
         ll_absent = pt.log1p(-psi) + pt.switch(seen, -np.inf, 0.0)
         pm.Potential("lik", pt.logaddexp(ll_exist, ll_absent).sum())
         # Chance that an unseen row is a real flaw, given the parameters.
