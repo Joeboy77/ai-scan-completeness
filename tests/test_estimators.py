@@ -31,4 +31,18 @@ assert close(score(10, 8, 12, 10)["interval_score"], 0.4)
 # Truth 10 above [6, 8]: 2 + (2/0.05)*2 = 82, divided by 10 = 8.2.
 assert close(score(7, 6, 8, 10)["interval_score"], 8.2)
 
+# Log-linear Mt on two scans equals the Lincoln-Petersen estimate:
+# scan A finds {1,2,3,4}, scan B finds {3,4,5,6}: N = 4 * 4 / 2 = 8.
+from src.loglinear import fit  # noqa: E402
+r = fit([{1, 2, 3, 4}, {3, 4, 5, 6}], ["a", "b"])
+assert r["model"] == "Mt" and close(r["est"], 8.0, 1e-5), r
+
+# Stopping rules: a third scan adding nothing new triggers no_new_finding.
+from src.stopping import no_new_finding, vsat_rule  # noqa: E402
+assert no_new_finding([{1, 2}, {2, 3}, {1, 3}])
+assert not no_new_finding([{1, 2}, {2, 3}, {4}])
+# VSAT: every flaw found by every scan -> coverage 1, no gains -> stop.
+assert vsat_rule([{1, 2, 3}] * 3)
+assert not vsat_rule([{1}, {2}, {3}])
+
 print("All estimator checks passed.")

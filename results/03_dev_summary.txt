@@ -1,0 +1,28 @@
+Development repositories ('curl', 'pearweb')
+too little = under 2 scans found anything; broke = fit diverged;
+no int. = point estimate but no usable interval (shares of fits tried)
+
+Log-linear, condition: context
+  plan                  actual  med.err  cover95 med.width too little  broke  no int.
+  1 model x 4 scans        43%     -33%      64%     44.30        25%     0%      27%
+  2 models x 2 scans       47%     -22%      87%      1.30        24%    13%      21%
+  4 models x 1 scan        50%     -21%      79%      0.43        25%    14%      14%
+  10 models x 1 scan       69%     -22%     100%      0.82         0%     0%       0%
+
+Log-linear, condition: no-context
+  plan                  actual  med.err  cover95 med.width too little  broke  no int.
+  1 model x 4 scans        40%     -33%      12%      0.06        30%     0%      43%
+  2 models x 2 scans       46%     -22%      65%      0.72        25%    13%      34%
+  4 models x 1 scan        50%     -21%      78%      0.32        29%    17%      21%
+  10 models x 1 scan       64%     -22%     100%      0.39         0%    50%       0%
+
+Stopping rules, condition: context (plans with 3+ scans)
+  rule              stops  unsafe stops   completeness when stopped
+  no_new_finding      60%           92%                         51%
+  vsat_rule           10%           88%                         48%
+
+Stopping rules, condition: no-context (plans with 3+ scans)
+  rule              stops  unsafe stops   completeness when stopped
+  no_new_finding      72%           91%                         50%
+  vsat_rule           16%           88%                         47%
+

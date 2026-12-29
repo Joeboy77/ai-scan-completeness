@@ -11,6 +11,12 @@ The analysis plan is fixed before the full analysis and registered on OSF.
 | 1 | `python scripts/01_check_data.py` | `results/01_data_summary.json` |
 | — | `python tests/test_estimators.py` | checks the estimators on hand-worked cases |
 | 2 | `python scripts/02_standard_estimators.py` | `results/02_dev_*.csv`, `results/02_ratio_calibration.json` |
+| 3 | `python scripts/03_more_baselines.py` | `results/03_dev_*` (log-linear, stopping rules, chart) |
+
+## Requirements
+
+Steps 0 to 2 need only Python 3.10 or later. Step 3 needs numpy and
+matplotlib: `pip install -r requirements.txt`.
 
 ## Data
 
