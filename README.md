@@ -1,7 +1,8 @@
 # Paper A: estimating what AI security scans miss
 
 Analysis code for Paper A (in preparation).
-The analysis plan is fixed before the full analysis and registered on OSF.
+The analysis plan (docs/analysis-plan.pdf) is fixed before the test run and dated by the
+git tag `plan-locked`. On submission the repository is archived on Zenodo.
 Main method: V1 (src/corrected.py defaults). Secondary method: V2, V1 told about
 planted flaws (`known=`).
 
@@ -19,6 +20,7 @@ planted flaws (`known=`).
 | 5b | `python scripts/05b_inspect_stops.py` | `results/05b_stops.*` (which plans the corrected model stopped on) |
 | 6 | `python scripts/06_variants_dev.py` | `results/06_dev_*` (V1 wider prior, V2 plus known flaws; about 70 minutes) |
 | 7 | GitHub Actions: **Final simulation** workflow (or `python scripts/07_final_simulation.py --scenario A`) | `results/07_sim_*` (final simulation with the locked methods; scenarios A and B run side by side, about 2.5 hours) |
+| 8 | GitHub Actions: **Test repositories** workflow (run once, after the `plan-locked` tag) | `results/08_test_*` (the locked analysis on the six test repositories) |
 
 ## Requirements
 
