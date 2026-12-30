@@ -92,7 +92,7 @@ def main():
     chart = {}
     for cond in ("context", "no-context"):
         data = load_scans(cond)
-        xs, ys = [], []
+        xs, ys, gs = [], [], []
         for repo, d in data.items():
             n_scans = len(d["scans"])
             for task in d["tasks"]:
@@ -105,8 +105,9 @@ def main():
                 share = sum(task in s for s in d["scans"].values()) / n_scans
                 xs.append(np.datetime64(dates[cve]["fix_date"]).astype(int))
                 ys.append(share)
-        xs, ys = np.array(xs), np.array(ys)
-        from scipy.stats import spearmanr
+                gs.append(repo)
+        xs, ys, gs = np.array(xs), np.array(ys), np.array(gs)
+        from scipy.stats import spearmanr, rankdata
         rho = spearmanr(xs, ys).statistic
         boots = []
         for _ in range(2000):
@@ -122,6 +123,38 @@ def main():
                  f"older CVEs are found more often")
         L.append(f"  Oldest third found by {old.mean():.0%} of scans on average; newest third by "
                  f"{new.mean():.0%}")
+        # Within repositories: is a CVE found more often than the others in its own
+        # repository when it is older? Repositories differ in difficulty and in age,
+        # so the pooled correlation above can arise from the repositories alone.
+        def within(x, y, g):
+            num = den_x = den_y = 0.0
+            for r in np.unique(g):
+                k = g == r
+                if k.sum() < 3:
+                    continue
+                rx = rankdata(x[k]) - rankdata(x[k]).mean()
+                ry = rankdata(y[k]) - rankdata(y[k]).mean()
+                num += (rx * ry).sum(); den_x += (rx ** 2).sum(); den_y += (ry ** 2).sum()
+            return num / np.sqrt(den_x * den_y) if den_x > 0 and den_y > 0 else np.nan
+        w_obs = within(xs, ys, gs)
+        perm = []
+        for _ in range(5000):  # shuffle the fix dates among the CVEs of each repository
+            xp = xs.copy()
+            for r in np.unique(gs):
+                k = np.where(gs == r)[0]
+                xp[k] = xs[rng.permutation(k)]
+            perm.append(within(xp, ys, gs))
+        perm = np.array(perm)
+        p_two = (np.sum(np.abs(perm) >= abs(w_obs)) + 1) / (len(perm) + 1)
+        L.append(f"  Within repositories (dates compared only between CVEs of the same repository): "
+                 f"rank correlation {w_obs:+.2f}, permutation p = {p_two:.3f}")
+        n_dated = {r: len(np.unique(xs[gs == r])) for r in np.unique(gs)}
+        L.append("  Repositories with a single fix date carry no within-repository information: "
+                 + ", ".join(r for r, n in n_dated.items() if n < 2) if any(n < 2 for n in n_dated.values())
+                 else "  Every repository has at least two fix dates.")
+        rep = {r: (np.median(xs[gs == r]).astype("datetime64[D]"), ys[gs == r].mean()) for r in np.unique(gs)}
+        L.append("  Per repository (median fix date, mean share of scans finding a CVE): "
+                 + "; ".join(f"{r} {d} {s:.0%}" for r, (d, s) in sorted(rep.items(), key=lambda kv: kv[1][0])))
         chart[cond] = (xs, ys)
     text = "\n".join(L)
     print("\n" + text)

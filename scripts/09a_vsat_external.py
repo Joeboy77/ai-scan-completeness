@@ -140,6 +140,25 @@ def summarise():
          f"Median (estimated completeness - planted-flaw recall): V1 {statistics.median(gap_v1):+.2f}; "
          f"VSAT {statistics.median(gap_vs):+.2f}",
          "Caveat: incidence tables include all findings, so 'completeness' covers planted and other findings."]
+    # The same runs for both methods: those where VSAT reports an interval
+    both = [r for r in vs]
+    L.append(f"On the {len(both)} runs where VSAT reports an interval: V1 consistent "
+             f"{sum(r['v1_consistent'] == '1' for r in both)}, VSAT consistent "
+             f"{sum(r['vsat_consistent'] == '1' for r in both)}")
+    # Stops: a stop is unsafe if fewer than 80% of the planted flaws were found
+    stops = [r for r in rows if r["decision"] == "stop"]
+    bad = [r for r in stops if float(r["recall"]) < 0.8]
+    L.append(f"V1 stops: {len(stops)}; unsafe by planted-flaw recall below 0.8: {len(bad)} "
+             f"({', '.join(r['run'] + ' ' + r['planted_found'] + '/' + r['planted'] for r in bad) or 'none'})")
+    vclaim = [r for r in vs if float(r["vsat_completeness"]) >= 0.8]
+    vbad = [r for r in vclaim if float(r["recall"]) < 0.8]
+    L.append(f"VSAT estimate at or above 0.8 (read as complete): {len(vclaim)} runs; planted-flaw "
+             f"recall below 0.8 in {len(vbad)}")
+    weak = [r for r in rows if r["decision"] == "not enough evidence"]
+    if weak:
+        L.append("Where V1 said 'not enough evidence', VSAT estimated: "
+                 + "; ".join(f"{r['run']} {r['vsat_completeness'] or '-'} (planted found "
+                             f"{r['planted_found']}/{r['planted']})" for r in weak))
     rh = [float(r["max_rhat"]) for r in rows if r["max_rhat"]]
     L.append(f"V1 convergence: largest R-hat {max(rh):.3f}")
     text = "\n".join(L)

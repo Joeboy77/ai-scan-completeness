@@ -30,4 +30,8 @@ Runs where the planted-flaw count is consistent with the estimate (same rule): V
 V1 answered 'not enough evidence' in 4/24 runs (counted as misses)
 Median (estimated completeness - planted-flaw recall): V1 -0.06; VSAT +0.02
 Caveat: incidence tables include all findings, so 'completeness' covers planted and other findings.
+On the 21 runs where VSAT reports an interval: V1 consistent 15, VSAT consistent 18
+V1 stops: 7; unsafe by planted-flaw recall below 0.8: 3 (djangonv-cdiv-r2 10/15, dvwa-cdiv-r3 4/15, nodegoat-cdiv-r2 11/15)
+VSAT estimate at or above 0.8 (read as complete): 12 runs; planted-flaw recall below 0.8 in 4
+Where V1 said 'not enough evidence', VSAT estimated: djangonv-chom-r3 0.682 (planted found 14/15); dvwa-chom-r1 0.467 (planted found 2/15); dvwa-chom-r2 0.626 (planted found 0/15); dvwa-chom-r3 0.269 (planted found 3/15)
 V1 convergence: largest R-hat 1.038
