@@ -1,0 +1,17 @@
+
+Forecast of new flaws found by the next scans: 720 plans, 6 repositories
+
+  situation                  condition   plans  80% interval holds  V1 abs. error  Chao abs. error
+  same model, 2 more runs    context       120                92%           0.80             0.83
+  same model, 2 more runs    no-context    120                88%           0.81             0.82
+  add one new model          context       120                92%           0.70             0.77
+  add one new model          no-context    120                88%           0.73             0.85
+  add five new models        context       120                86%           0.82             0.82
+  add five new models        no-context    120                90%           0.78             0.76
+
+Share of plans whose 80% interval holds the actual count: 89% (repositories weighted equally 89%, bootstrap over repositories 85% to 94%)
+H8 (at least 75%): holds
+Plans where the seen scans found nothing get no forecast and count as misses (Section 5). Among plans with a forecast: 93%
+Per repository: fogproject 92%; gnutls 82%; httpd 85%; openemr 95%; openssl 84%; wekan 98%
+Misses: actual above the interval 48, below it 2, no forecast 26
+Fits with R-hat above 1.01: 0 of 694
