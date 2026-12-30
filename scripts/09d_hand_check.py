@@ -33,6 +33,8 @@ import json
 import random
 import sys
 from collections import Counter
+
+import numpy as np
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -212,9 +214,42 @@ def score():
         L.append("")
         L.append(f"Between the two authors, items 41-60: agreement "
                  f"{sum(p == q for p, q in pairs) / len(pairs):.0%}; kappa {kappa(x, y, CLASSES):.2f}")
+    L += [""] + reweighted(human, judge)
     text = "\n".join(L)
     print(text)
     (OUT / "09d_handcheck_score.txt").write_text(text + "\n")
+
+
+def reweighted(human, judge):
+    """The sample was drawn in fixed shares per judge verdict (40/30/30), not
+    in the shares the judge gave overall. Reweight each verdict group by its
+    size among all judge decisions (both conditions) to estimate how many
+    decisions the authors would call a match, against the strict count (the
+    judge's matches, used by the main analysis) and the lenient count (match
+    or partial, check 9b). Intervals: 20,000 draws from Beta(a+1/2, b-a+1/2)
+    per group (Jeffreys). Exploratory, added after the hand check was scored."""
+    pop = Counter()
+    for cond in ("context", "no-context"):
+        with gzip.open(RAW / f"results/findings/{cond}.jsonl.gz", "rt") as f:
+            for line in f:
+                v = _parse(json.loads(line)["reference_judge"]).get("verdict")
+                if v in CLASSES:
+                    pop[v] += 1
+    rng = np.random.default_rng(SEED)
+    out = [f"Reweighted to all {sum(pop.values())} judge decisions "
+           f"(match {pop['match']}, partial {pop['partial']}, no_match {pop['no_match']}):"]
+    strict, lenient = pop["match"], pop["match"] + pop["partial"]
+    for label, said in (("match", {"match"}), ("match or partial", {"match", "partial"})):
+        tab = {j: (sum(h in said for h, jj in zip(human, judge) if jj == j),
+                   sum(jj == j for jj in judge)) for j in CLASSES}
+        point = sum(pop[j] * a / b for j, (a, b) in tab.items() if b)
+        draws = sum(pop[j] * rng.beta(a + 0.5, b - a + 0.5, 20000) for j, (a, b) in tab.items() if b)
+        lo, hi = np.quantile(draws, [0.025, 0.975])
+        out.append(f"  authors would say {label}: {point:.0f} (95% interval {lo:.0f} to {hi:.0f}); "
+                   f"strict count {strict} ({point / strict - 1:+.0%}, {lo / strict - 1:+.0%} to "
+                   f"{hi / strict - 1:+.0%}); lenient count {lenient} ({point / lenient - 1:+.0%})")
+    out.append("  Counts are of judge decisions (findings), not of scans finding a CVE.")
+    return out
 
 
 if __name__ == "__main__":

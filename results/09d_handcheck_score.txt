@@ -12,3 +12,8 @@ Confusion (rows: judge, columns: authors)
    no_match         1         3        25
 
 Between the two authors, items 41-60: agreement 95%; kappa 0.91
+
+Reweighted to all 9414 judge decisions (match 2955, partial 727, no_match 5732):
+  authors would say match: 3073 (95% interval 2637 to 3776); strict count 2955 (+4%, -11% to +28%); lenient count 3682 (-17%)
+  authors would say match or partial: 4130 (95% interval 3496 to 5028); strict count 2955 (+40%, +18% to +70%); lenient count 3682 (+12%)
+  Counts are of judge decisions (findings), not of scans finding a CVE.
