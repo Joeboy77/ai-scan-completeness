@@ -1,0 +1,15 @@
+H3: does the estimators' error depend on how hard the flaws are?
+
+  repository  difficulty  Chao2 error  V1 error
+  fogproject        0.81         -56%      -40%
+  gnutls            0.81         -56%      -44%
+  httpd             0.89         -56%      -40%
+  openemr           0.56         -22%       +0%
+  openssl           0.73         -32%      -23%
+  wekan             0.36          -9%      +15%
+
+Chao2: rank correlation, difficulty vs median relative error: -0.81 (one-sided exact permutation p = 0.036)
+V1:    rank correlation -0.81 (p = 0.036)
+  context: Chao2 rank correlation -0.81
+  no-context: Chao2 rank correlation -0.90
+H3 (rank correlation below -0.3): holds

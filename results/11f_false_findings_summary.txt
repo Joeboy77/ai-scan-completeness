@@ -1,0 +1,46 @@
+False findings added to the Step 7 simulation (precision 0.90 = low noise, 0.60 = high)
+'none' is the Step 7 result on the same repetitions.
+
+  scen.  plan                 method  noise     n  cover95  med.err  stops  unsafe
+  A      1 model x 4 scans    chao2   none     50      64%     -28%      -       -
+  A      1 model x 4 scans    chao2   low      50      68%     -15%      -       -
+  A      1 model x 4 scans    chao2   high     50      20%     +61%      -       -
+  A      1 model x 4 scans    V1      none     50      98%      +4%      0     0/0
+  A      1 model x 4 scans    V1      low      50      90%     +24%      0     0/0
+  A      1 model x 4 scans    V1      high     50      30%    +158%      0     0/0
+
+  A      4 models x 1 scan    chao2   none     50      82%     -13%      -       -
+  A      4 models x 1 scan    chao2   low      50      48%     +18%      -       -
+  A      4 models x 1 scan    chao2   high     50       4%    +315%      -       -
+  A      4 models x 1 scan    V1      none     50     100%      -6%      0     0/0
+  A      4 models x 1 scan    V1      low      50      70%     +20%      0     0/0
+  A      4 models x 1 scan    V1      high     50      10%    +252%      0     0/0
+
+  A      10 models x 4 scans  chao2   none     50      70%      +0%      -       -
+  A      10 models x 4 scans  chao2   low      50       0%    +148%      -       -
+  A      10 models x 4 scans  chao2   high     50       0%    +907%      -       -
+  A      10 models x 4 scans  V1      none     50      98%      +0%     28    0/28
+  A      10 models x 4 scans  V1      low      50       0%    +178%      0     0/0
+  A      10 models x 4 scans  V1      high     50       0%   +3280%      0     0/0
+
+  B      1 model x 4 scans    chao2   none     50      40%     -52%      -       -
+  B      1 model x 4 scans    chao2   low      50      52%     -51%      -       -
+  B      1 model x 4 scans    chao2   high     50      50%      -2%      -       -
+  B      1 model x 4 scans    V1      none     50      88%     -32%      0     0/0
+  B      1 model x 4 scans    V1      low      50      92%     -26%      0     0/0
+  B      1 model x 4 scans    V1      high     50      60%     +35%      0     0/0
+
+  B      4 models x 1 scan    chao2   none     50      78%     -30%      -       -
+  B      4 models x 1 scan    chao2   low      50      86%      -1%      -       -
+  B      4 models x 1 scan    chao2   high     50      16%    +207%      -       -
+  B      4 models x 1 scan    V1      none     50      96%     -24%      0     0/0
+  B      4 models x 1 scan    V1      low      50      94%      +0%      0     0/0
+  B      4 models x 1 scan    V1      high     50      22%    +131%      0     0/0
+
+  B      10 models x 4 scans  chao2   none     50      38%     -19%      -       -
+  B      10 models x 4 scans  chao2   low      50      12%     +83%      -       -
+  B      10 models x 4 scans  chao2   high     50       0%    +626%      -       -
+  B      10 models x 4 scans  V1      none     50      66%     -20%     36   15/36
+  B      10 models x 4 scans  V1      low      50      16%     +76%      0     0/0
+  B      10 models x 4 scans  V1      high     50       0%   +1320%      0     0/0
+

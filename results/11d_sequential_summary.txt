@@ -1,0 +1,11 @@
+Stopping as scans arrive (test repositories, both conditions; 20 sequences per repository and condition)
+
+  kind    rule             seqs  stopped  unsafe stops  median scans  compl. at stop  reached 80% by end
+  single  no_new_finding    120      78%     85/93                 3             40%           14/120
+  single  vsat_rule         120      24%     26/29                 4             36%           14/120
+  single  V1                120       0%      0/0                  -               -           14/120
+  mixed   no_new_finding    120     100%    103/120              3.5             50%           44/120
+  mixed   vsat_rule         120      67%     52/80               6.0             67%           44/120
+  mixed   V1                120       8%      4/10               9.0             88%           44/120
+
+Mixed sequences that truly reach 80% within 10 scans: 44 of 120; median scans needed 5.0

@@ -1,0 +1,16 @@
+H2: do repeated runs of one model share blind spots more than runs of different models?
+Overlap ratio = flaws found by both scans / flaws independence predicts (|A||B|/N).
+
+context    test repositories  within-model 1.49, between-model 1.38; ratio 1.08 (95% bootstrap 1.05 to 1.13)
+                              repositories weighted equally: ratio 1.17 (95% bootstrap 1.04 to 1.35)
+context    all eight          within-model 1.51, between-model 1.38; ratio 1.09 (95% bootstrap 1.06 to 1.16)
+                              repositories weighted equally: ratio 1.23 (95% bootstrap 1.08 to 1.40)
+           per repository (within/between): curl 2.36/1.43; fogproject 2.55/1.91; gnutls 3.10/3.18; httpd 3.27/2.15; openemr 1.57/1.47; openssl 1.91/1.73; pearweb 1.58/1.37; wekan 1.29/1.23
+
+no-context test repositories  within-model 1.47, between-model 1.35; ratio 1.09 (95% bootstrap 1.05 to 1.20)
+                              repositories weighted equally: ratio 1.12 (95% bootstrap 1.06 to 1.20)
+no-context all eight          within-model 1.48, between-model 1.35; ratio 1.10 (95% bootstrap 1.05 to 1.21)
+                              repositories weighted equally: ratio 1.28 (95% bootstrap 1.07 to 1.62)
+           per repository (within/between): curl 3.68/1.53; fogproject 2.03/1.83; gnutls 2.44/2.33; httpd 3.08/2.39; openemr 1.61/1.53; openssl 2.10/1.73; pearweb 1.45/1.38; wekan 1.26/1.21
+
+H2 (ratio above 1, bootstrap interval above 1 both pooled and equal-weighted, test repositories, both conditions): holds (exploratory: seen in the pilot)

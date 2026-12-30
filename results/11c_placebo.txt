@@ -1,0 +1,15 @@
+Width-matched placebo (H4): does each interval beat one of the same width that starts at the count found?
+
+  condition   method     plans  cover  placebo  int.score  placebo
+  context     chao2        306    58%      59%       1.89     1.89
+  context     loglinear    306    41%      42%       6.43     6.61
+  context     V1           306    96%      96%       1.41     1.41
+  context     V2           306    94%      92%       0.91     0.92
+  no-context  chao2        306    60%      60%       1.64     1.71
+  no-context  loglinear    306    44%      45%       5.21     5.21
+  no-context  V1           306    95%      95%       1.50     1.50
+  no-context  V2           306    96%      93%       0.94     1.00
+
+Lower bound equal to the count found: V1 558 of 596 usable intervals
+Fixed-reach placebo [found, found x (1 + 7.00)], tuned to V1's coverage of 95% (both conditions): placebo coverage 97%
+  median interval score: V1 1.46, fixed-reach placebo 4.08; mean: V1 2.31, placebo 3.84
