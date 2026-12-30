@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or the scancount tool, please cite the paper below and this software."
 title: "ai-scan-completeness: code, data and the scancount tool for reliable stopping rules for AI security scanning"
 type: software
-version: 0.1.0
+version: 1.0.0
 license: MIT
 repository-code: "https://github.com/Joeboy77/ai-scan-completeness"
 keywords:
@@ -37,3 +37,4 @@ preferred-citation:
       given-names: Paul Nii Takie
       email: pammah@ug.edu.gh
       affiliation: "Department of Computer Science, University of Ghana"
+date-released: 2026-12-30
