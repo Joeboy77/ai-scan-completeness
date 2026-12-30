@@ -13,12 +13,8 @@ Limits of Stopping Rules for Repeated AI Security Scans", for Empirical Software
 
 ## Before submission
 
-- Authors to confirm the funding, competing-interests and contribution statements in
+- Authors to confirm the competing-interests and contribution statements in
   `sections/declarations.tex` (marked `AUTHORS TO CONFIRM`).
-- Add the statement on the use of AI tools required by Springer Nature where the comment in
-  `sections/declarations.tex` says.
-- Update the archive DOI (`10.5281/zenodo.25813972`) in `references.bib` and
-  `sections/declarations.tex` to the version that includes this folder.
 
 ## Figures
 
