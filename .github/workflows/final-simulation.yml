@@ -61,14 +61,15 @@ jobs:
           path: downloaded
       - name: Summarise and draw the charts
         run: |
-          cp downloaded/07_sim_fits_*.csv results/ 2>/dev/null || true
-          rm -f results/07_sim_fits.csv
+          # The packages keep the results/ folder inside them, so search all levels.
+          find downloaded -name '07_sim_fits_*.csv' -exec cp {} results/ \;
+          ls -l results/07_sim_fits_*.csv
           python scripts/07_final_simulation.py --summary-only | tee results/07_sim_console.txt
       - name: Commit the results
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898741+github-actions[bot]@users.noreply.github.com"
-          git add -A results/
+          git add results/07_sim_*
           git commit -m "Step 7: final simulation results (GitHub Actions run ${{ github.run_id }})" || echo "Nothing new to commit"
           git pull --rebase
           git push
