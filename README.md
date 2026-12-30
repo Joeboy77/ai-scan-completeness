@@ -24,6 +24,7 @@ planted flaws (`known=`).
 | 9a | `python scripts/09a_vsat_external.py` | `results/09a_vsat*` (external test on VSAT, about 30 minutes) |
 | 9c | `python scripts/09c_contamination.py` | `results/09c_*` (are older CVEs found more often?) |
 | 9d | `python scripts/09d_hand_check.py --make`, fill in the sheet, then `--score` | `results/09d_*` (hand check of the judge) |
+| 10 | Actions: "Forecast" > Run workflow (or `python scripts/10_forecast.py`) | `results/10_fc_*`, `10_forecast_summary.txt`, `10_forecast.png` (H8) |
 | 9e | `python scripts/09e_convergence.py` | `results/09e_convergence.txt` (simulation without unsettled fits) |
 
 ## Requirements

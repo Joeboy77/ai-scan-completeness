@@ -57,12 +57,12 @@ def counts_matrix(found_sets, scan_models, known=()):
 
 def fit(found_sets, scan_models, draws=2000, tune=2000, chains=4,
         seed=SEED, progressbar=False, target_accept=0.95,
-        sd_beta_scale=2.5, known=None):
+        sd_beta_scale=2.5, known=None, forecast=None):
     import pymc as pm
     import pytensor.tensor as pt
 
     known = set(known or ())
-    s_obs, K, _, flaws = counts_matrix(found_sets, scan_models, known)
+    s_obs, K, names, flaws = counts_matrix(found_sets, scan_models, known)
     S, J = s_obs.shape  # S counts flaws found plus anchors not found
     if S == 0:
         return {"est": None, "lo": None, "hi": None, "status": "nothing found",
@@ -123,13 +123,57 @@ def fit(found_sets, scan_models, draws=2000, tune=2000, chains=4,
         decision = "stop"
     else:
         decision = "continue"
-    return {"est": float(np.median(N)), "lo": float(np.quantile(N, 0.025)),
+    out_fc = None
+    if forecast:
+        out_fc = _forecast(post, forecast, names, K, seen, M, J, seed)
+    return {"forecast": out_fc,
+            "est": float(np.median(N)), "lo": float(np.quantile(N, 0.025)),
             "hi": hi, "p_stop80": p_stop, "decision": decision,
             "at_ceiling": float(np.mean(N >= M)),
             "kappa": float(post["kappa"].values.mean()),
             "max_rhat": float(summ["r_hat"].max()),
             "min_ess": float(summ["ess_bulk"].min()),
             "status": "ok", "N_draws": N, "M": M}
+
+
+def _forecast(post, future, names, K, seen, M, J, seed):
+    """Posterior predictive count of flaws no scan has found yet that a set of
+    future scans would find (analysis plan, Section 10, H8). Sampling is not
+    touched: this only uses the draws.
+
+    future: list of (model, k). model is a name already in the plan (k more
+    runs of it) or None (a model not yet used: its skill is drawn from the
+    population of models, N(mu_theta, sd_theta)).
+
+    For an unseen row i that is a real flaw, model j's per-scan chance is
+    Beta(mu kappa, (1 - mu) kappa); having missed it in all K_j runs so far, the
+    chance it misses it in k more runs is B(a, b + K_j + k) / B(a, b + K_j)."""
+    from scipy.special import betaln
+    rng = np.random.default_rng(seed + 1)
+    theta = post["theta"].values.reshape(-1, J)
+    D = theta.shape[0]
+    beta = (post["sd_beta"].values.reshape(-1, 1)
+            * post["beta_raw"].values.reshape(D, M))[:, ~seen]
+    kappa = post["kappa"].values.reshape(-1, 1)
+    p_real = post["p_real"].values.reshape(D, M)[:, ~seen]
+    log_miss = np.zeros_like(beta)
+    for mdl, k in future:
+        if mdl is None:
+            th = (post["mu_theta"].values.reshape(-1) + post["sd_theta"].values.reshape(-1)
+                  * rng.standard_normal(D))[:, None]
+            Kj = 0
+        else:
+            j = names.index(mdl)
+            th, Kj = theta[:, j:j + 1], K[j]
+        mu = 1.0 / (1.0 + np.exp(-(th - beta)))
+        a, b = mu * kappa + 1e-9, (1 - mu) * kappa + 1e-9
+        log_miss += betaln(a, b + Kj + k) - betaln(a, b + Kj)
+    real = rng.random(beta.shape) < p_real
+    caught = rng.random(beta.shape) >= np.exp(log_miss)
+    new = (real & caught).sum(axis=1)
+    return {"q10": float(np.quantile(new, 0.10)), "q50": float(np.median(new)),
+            "q90": float(np.quantile(new, 0.90)), "mean": float(new.mean()),
+            "pmf": np.bincount(new).tolist()}
 
 
 # ---------------------------------------------------------------------------

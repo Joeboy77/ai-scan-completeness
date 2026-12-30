@@ -1,0 +1,77 @@
+# Step 10 of Paper A: forecast of new flaws found by further scans (H8).
+# Run once. Uses the test repositories, as Section 10 of the plan says. One job per repository and condition
+# (12 jobs side by side). Each job saves its fits even if it is cut short; the
+# last job writes the summary and charts and commits them. Running it again
+# resumes from the fits already committed.
+# Start it from the Actions tab: "Forecast" > "Run workflow".
+name: Forecast
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        repo: [fogproject, gnutls, httpd, openemr, openssl, wekan]
+        condition: [context, no-context]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install the locked package versions
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lock.txt || pip install -r requirements.txt
+      - name: Get HoF-Bench at the pinned commit
+        run: bash scripts/00_get_data.sh
+      - name: Forecast ${{ matrix.repo }}, ${{ matrix.condition }}
+        run: python scripts/10_forecast.py --repo ${{ matrix.repo }} --condition ${{ matrix.condition }}
+      - name: Save the fits, even if the run was cut short
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fc-${{ matrix.repo }}-${{ matrix.condition }}
+          path: results/10_fc_${{ matrix.repo }}_${{ matrix.condition }}.csv
+
+  summarise:
+    needs: analyse
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install the locked package versions
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lock.txt || pip install -r requirements.txt
+      - name: Get HoF-Bench at the pinned commit
+        run: bash scripts/00_get_data.sh
+      - name: Collect the fits of all jobs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: fc-*
+          merge-multiple: true
+          path: downloaded
+      - name: Summarise and draw the charts
+        run: |
+          find downloaded -name '10_fc_*.csv' -exec cp {} results/ \;
+          ls -l results/10_fc_*.csv
+          python scripts/10_forecast.py --summary-only | tee results/10_forecast_console.txt
+      - name: Commit the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898741+github-actions[bot]@users.noreply.github.com"
+          git add results/10_fc_* results/10_forecast*
+          git commit -m "Step 10: forecast (GitHub Actions run ${{ github.run_id }})" || echo "Nothing new to commit"
+          git pull --rebase
+          git push
