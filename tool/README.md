@@ -6,7 +6,7 @@ total, how complete the scanning is, and whether it is safe to stop.
 
 It implements the corrected capture-recapture model (V1) of the paper *How Many
 Vulnerabilities Did the AI Miss? Reliable Stopping Rules for AI Security Scanning*
-(Acheampong and co-author, in preparation). `scancount/_model.py` is the paper's
+(Joseph Acheampong and Paul Nii Takie Ammah, University of Ghana; in preparation). `scancount/_model.py` is the paper's
 `src/corrected.py`, unchanged; a test checks this.
 
 ## Install
@@ -92,3 +92,7 @@ their stops. See the paper for the numbers.
 ```
 cd tool && python -m pytest tests
 ```
+
+## License and citation
+
+MIT (see `LICENSE` in the repository root). To cite, see `CITATION.cff`; correspondence to Paul Nii Takie Ammah, pammah@ug.edu.gh.

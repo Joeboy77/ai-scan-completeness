@@ -13,6 +13,13 @@
   cause, same attacker condition and same impact = match; some but not all =
   partial; otherwise no_match. Save it under the same name, as CSV.
 
+  python scripts/09d_hand_check.py --split
+      Splits the sheet into one file per author, so that neither sees the
+      other's answers on the shared items 41-60:
+        results/09d_handcheck_A.csv   items 1-60, column verdict_A
+        results/09d_handcheck_B.csv   items 41-100, column verdict_B
+      Each author fills in only their own file and saves it under the same name.
+
   python scripts/09d_hand_check.py --score
       Agreement of the authors with the judge (Cohen's kappa, 3 classes and
       match against not match), the judge's false-match rate, and agreement
@@ -119,6 +126,38 @@ def make():
     print("Author A: items 1-60 (column verdict_A). Author B: items 41-100 (verdict_B).")
 
 
+SPLIT = {"A": (OUT / "09d_handcheck_A.csv", range(1, 61)),
+         "B": (OUT / "09d_handcheck_B.csv", range(41, 101))}
+
+
+def split():
+    with SHEET.open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    for who, (path, items) in SPLIT.items():
+        other = "verdict_B" if who == "A" else "verdict_A"
+        keep = [{k: v for k, v in r.items() if k != other} for r in rows if int(r["item"]) in items]
+        if path.exists():
+            sys.exit(f"{path} exists already; delete it first if you mean to start again")
+        with path.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(keep[0]))
+            w.writeheader()
+            w.writerows(keep)
+        print(f"Wrote {path}: items {items.start}-{items.stop - 1}, fill in verdict_{who}")
+
+
+def merged_sheet():
+    """The sheet with both authors' answers: from the two split files if they
+    exist, otherwise from the single sheet."""
+    with SHEET.open(encoding="utf-8") as f:
+        sheet = {int(r["item"]): r for r in csv.DictReader(f)}
+    for who, (path, _) in SPLIT.items():
+        if path.exists():
+            with path.open(encoding="utf-8-sig") as f:
+                for r in csv.DictReader(f):
+                    sheet[int(r["item"])][f"verdict_{who}"] = r.get(f"verdict_{who}", "")
+    return sheet
+
+
 def kappa(a, b, labels):
     n = len(a)
     if n == 0:
@@ -130,8 +169,7 @@ def kappa(a, b, labels):
 
 
 def score():
-    with SHEET.open(encoding="utf-8") as f:
-        sheet = {int(r["item"]): r for r in csv.DictReader(f)}
+    sheet = merged_sheet()
     with KEY.open() as f:
         key = {int(r["item"]): r["judge_verdict"] for r in csv.DictReader(f)}
     norm = lambda v: v.strip().lower().replace(" ", "_").replace("-", "_")
@@ -182,6 +220,8 @@ def score():
 if __name__ == "__main__":
     if "--make" in sys.argv:
         make()
+    elif "--split" in sys.argv:
+        split()
     elif "--score" in sys.argv:
         score()
     else:

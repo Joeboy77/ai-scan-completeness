@@ -48,3 +48,9 @@ All other repositories are test data and are not used to build the method.
 ## scancount, the tool
 
 `tool/` holds `scancount`, a command-line tool that applies the paper's method (V1) to anyone's scan results: see `tool/README.md`.
+
+## License and citation
+
+Code: MIT (`LICENSE`). VSAT data: CC BY 4.0, Hirashima (2026). Cite with `CITATION.cff`.
+
+Authors: Joseph Acheampong and Paul Nii Takie Ammah (corresponding author, pammah@ug.edu.gh), Department of Computer Science, University of Ghana.

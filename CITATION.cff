@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this code or the scancount tool, please cite the paper below and this software."
+title: "ai-scan-completeness: code, data and the scancount tool for reliable stopping rules for AI security scanning"
+type: software
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/Joeboy77/ai-scan-completeness"
+keywords:
+  - capture-recapture
+  - AI security scanning
+  - vulnerability detection
+  - stopping rules
+  - Bayesian inference
+authors:
+  - family-names: Acheampong
+    given-names: Joseph
+    email: acheampongjoseph470@gmail.com
+    affiliation: "Department of Computer Science, University of Ghana"
+  - family-names: Ammah
+    given-names: Paul Nii Takie
+    email: pammah@ug.edu.gh
+    affiliation: "Department of Computer Science, University of Ghana"
+contact:
+  - family-names: Ammah
+    given-names: Paul Nii Takie
+    email: pammah@ug.edu.gh
+    affiliation: "Department of Computer Science, University of Ghana"
+preferred-citation:
+  type: article
+  title: "How Many Vulnerabilities Did the AI Miss? Reliable Stopping Rules for AI Security Scanning"
+  status: preprint
+  authors:
+    - family-names: Acheampong
+      given-names: Joseph
+      affiliation: "Department of Computer Science, University of Ghana"
+    - family-names: Ammah
+      given-names: Paul Nii Takie
+      email: pammah@ug.edu.gh
+      affiliation: "Department of Computer Science, University of Ghana"
