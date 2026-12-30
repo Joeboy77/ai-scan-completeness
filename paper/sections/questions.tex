@@ -1,0 +1,34 @@
+\section{Research questions and analysis plan}\label{sec:questions}
+
+We ask five research questions.
+
+\begin{description}
+\item[RQ1] How well do the standard estimators and the stopping rules in use work on repeated AI scans?
+\item[RQ2] What structure do AI scan results have: do runs of one model share blind spots, does the error of the estimators depend on how hard the flaws are, and do several models beat one model repeated?
+\item[RQ3] Does a model of scanner skill, flaw difficulty and dependence between runs give calibrated intervals and safe stopping decisions?
+\item[RQ4] Can such a model forecast how many new flaws further scans would find?
+\item[RQ5] Where does the information in the scans run out, and how much do the answers depend on assumptions the data cannot check?
+\end{description}
+
+\paragraph{Plan.} The questions were turned into eight claims with pass marks (Table~\ref{tab:hypotheses}) in a written analysis plan. The plan also fixed the data split, the scan plans, the models and their priors, the stopping rule, the measures and every threshold, together with a list of objections a strict reviewer would raise and the analysis that answers each \citep[for the practice, see][]{nosek2018preregistration}. It was fixed by a dated Git tag (\texttt{plan-locked}, 30 December 2026) before any test repository was analysed, and both the locked plan and its final version, which records each later change with its date and reason, are in the archive \citep{acheampong2026archive}. H1, H2 and H6 had been seen in a pilot on the same benchmark and are therefore exploratory on it; H3, H4, H5 and H7 are confirmatory. H8 was added, with its pass mark, before any forecast was scored.
+
+\begin{table}[t]
+\caption{The claims tested, as fixed in the analysis plan. ``Seen'' marks claims observed in a pilot on HoF-Bench, which are exploratory here; the rest are confirmatory. The last column gives the outcome on the test data (Section~\ref{sec:results}).}\label{tab:hypotheses}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}p{0.6cm}p{4.2cm}p{5.4cm}p{0.6cm}p{1.2cm}}
+\toprule
+ & Claim & Pass mark & Seen & Outcome \\
+\midrule
+H1 & Standard estimators are overconfident on AI scans & Chao2 95\% intervals hold the true total in fewer than 80\% of scan plans & yes & holds \\
+H2 & Repeated runs of one model share blind spots more than runs of different models & Within-model overlap ratio exceeds the between-model ratio, with a 95\% bootstrap interval over repositories above 1 & yes & holds \\
+H3 & The direction of the error depends on how hard the flaws are & Estimator bias falls as mean flaw difficulty rises; rank correlation across repositories below $-0.3$ & no & holds \\
+H4 & V1 corrects the estimate & On held-out data its 95\% intervals hold the truth in at least 85\% of plans, and its interval score beats every baseline & no & holds \\
+H5 & A stopping rule built on V1 is safe and still useful & At most 10\% of its stops come before 80\% of the total is found, and it stops in at least half of the plans that have reached 80\% & no & fails \\
+H6 & For a fixed number of scans, several models beat one model repeated & Mixed plans find more of the total and give better-calibrated estimates than single-model plans & yes & holds \\
+H7 & Known (planted) flaws make stopping safe where overlap alone cannot & In the hidden-group simulation, V2 with 5 known flaws has at most 10\% unsafe stops while V1 has more & no & fails \\
+H8 & V1 forecasts the new flaws further scans find & Its 80\% forecast interval holds the actual count in at least 75\% of plans & no & holds \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Changes after the plan was fixed.} Eight changes were made after the plan was locked; none altered a test result already seen, and each is dated in the final plan. (1) The training-cutoff check was replaced by a test on fix dates, because most models publish no training cutoff. (2) VSAT's bundle does not link findings to planted flaws, so V2 could not be tested on it. (3) Before writing, the plan was checked against what had been run; the analyses found missing were then run with designs fixed before their results were seen (Section~\ref{sec:res-robust}). (4) The planned width-matched placebo turned out to be nearly identical to V1's own interval, so a stricter placebo was added (Section~\ref{sec:res-v1}). (5) After H5 failed, the trade-off between safe and frequent stopping was traced by refitting V1 on the same plans; this is exploratory. (6) The loose matching rule of the planned robustness check was defined precisely, because the benchmark's partial column excludes full matches. (7) The hand-check sample was reweighted to the full set of judge decisions, also exploratory. (8) A false-finding simulation was calibrated to published repeat rates (Section~\ref{sec:res-robust}). Analyses not in the locked plan are labelled exploratory wherever they appear.

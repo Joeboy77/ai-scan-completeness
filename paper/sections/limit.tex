@@ -1,0 +1,51 @@
+\section{What no estimate can know}\label{sec:limit}
+
+Every estimator in Section~\ref{sec:methods} infers the unseen flaws from the seen ones. A flaw that no scanner can detect leaves no trace in the data, so the number of such flaws can only come from an assumption. This section makes the point precise for stopping rules. The argument is a short coupling in the spirit of \citet{link2003nonidentifiability}, who showed that different heterogeneity distributions can fit the same capture data equally well yet imply very different totals.
+
+\paragraph{Setting.} A population of $N$ flaws is scanned $T$ times. Flaw $i$ is detected by scan $t$ with probability $p_{it}$; flaws are independent of each other, while the scans of one flaw may depend on each other in any way. The data $D$ are the capture histories of the flaws detected at least once, without labels for the flaws never detected. A \emph{model} fixes $N$ and the law of the detections, and so the law of $D$; a \emph{model class} $\mathcal{P}$ is a set of models. We write $P\{\cdot\}$ for probabilities under model $P$.
+
+\begin{definition}\label{def:closed}
+$\mathcal{P}$ is \emph{closed under adding faint flaws} if, for every model $P \in \mathcal{P}$, every integer $m \ge 1$ and every $\delta > 0$, the model $P_{m,\delta}$ obtained by adding $m$ flaws, each detected by every scan with probability at most $\delta$ and independent of the other flaws, is also in $\mathcal{P}$.
+\end{definition}
+
+Any class that allows an arbitrary distribution of detectability with mass near zero is closed in this sense, including the heterogeneity models $M_h$ and $M_{th}$ with an unrestricted mixing distribution \citep{otis1978statistical,link2003nonidentifiability}. V1 is not: its normal distribution of difficulty with a finite spread limits how much mass sits at very high difficulty, and that restriction is an assumption about flaws the data cannot see.
+
+\begin{lemma}\label{lem:tv}
+For every $P \in \mathcal{P}$, the laws of the data under $P$ and $P_{m,\delta}$ differ in total variation by at most $mT\delta$.
+\end{lemma}
+
+\begin{proof}
+Generate the data of $P_{m,\delta}$ by first generating those of $P$ and then, independently, the detections of the $m$ added flaws. On the event $E$ that none of the added flaws is detected by any scan, the two data sets are identical, because flaws never detected leave no capture history. By the union bound, an added flaw is detected by some scan with probability at most $T\delta$, so $E$ fails with probability at most $mT\delta$. The total variation distance is at most the probability that the coupled data differ.
+\end{proof}
+
+\begin{proposition}[No bound without an assumption]\label{prop:limit}
+Let $\mathcal{P}$ be closed under adding faint flaws.
+\begin{enumerate}
+\item[(a)] If an upper bound $U(D)$ satisfies $P\{U(D) \ge N\} \ge 1 - \alpha$ for every $P \in \mathcal{P}$, then $P\{U(D) = \infty\} \ge 1 - \alpha$ for every $P \in \mathcal{P}$.
+\item[(b)] If a stopping rule $R(D) \in \{\text{stop}, \text{continue}\}$ satisfies $P\{R(D) = \text{stop and } S/N < c\} \le \alpha$ for every $P \in \mathcal{P}$, for some target $c > 0$, then $P\{R(D) = \text{stop}\} \le \alpha$ for every $P \in \mathcal{P}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Fix $P$ with total $N$, and an integer $m \ge 1$. Under $P_{m,\delta}$ the total is $N + m$, so $P_{m,\delta}\{U \ge N + m\} \ge 1 - \alpha$. By Lemma~\ref{lem:tv}, $P\{U \ge N + m\} \ge 1 - \alpha - mT\delta$, and since $\delta$ is arbitrary, $P\{U \ge N + m\} \ge 1 - \alpha$. The events $\{U \ge N + m\}$ decrease in $m$ to $\{U = \infty\}$, so by continuity of probability $P\{U = \infty\} \ge 1 - \alpha$.
+
+(b) Fix $P$ with total $N$, take an integer $m > N/c$, and use the coupling of Lemma~\ref{lem:tv}. Under $P_{m,\delta}$ the total is $N + m$. On the event $E$, no added flaw is found, so $S \le N$ and the completeness is $S/(N+m) \le N/(N+m) < c$: on $E$, every stop is unsafe. Hence
+\[
+P_{m,\delta}\{R = \text{stop}\} \le P_{m,\delta}\{R = \text{stop and } S/(N+m) < c\} + P_{m,\delta}\{E \text{ fails}\} \le \alpha + mT\delta .
+\]
+By Lemma~\ref{lem:tv}, $P\{R = \text{stop}\} \le P_{m,\delta}\{R = \text{stop}\} + mT\delta \le \alpha + 2mT\delta$, and letting $\delta \to 0$ gives the claim.
+\end{proof}
+
+Part (b) is the form that matters for practice. A rule that guarantees, without an assumption about undetectable flaws, that at most a share $\alpha$ of its stops are premature must stop with probability at most $\alpha$, under every model, including those in which scanning really is complete. Any rule that stops more often than that owes its stops to an assumption. V1 does so in the richer simulated plans, where it stopped in 71\% of plans with ten models and four runs (Section~\ref{sec:res-v1}); on the test repositories it stopped in about 1\% of plans. Three remarks place the result.
+
+\begin{remark}
+The proposition does not say that estimates are useless. It says that their upper ends and the stops they license rest on the assumed shape of difficulty, and that the data cannot test that shape where it matters, at the hard end. The question for an empirical study is how much the answers move when the assumption changes. Section~\ref{sec:res-limits} measures this on the test data by refitting V1 with wider priors and with a two-group distribution of difficulty \citep{pledger2000unified}.
+\end{remark}
+
+\begin{remark}
+Known flaws escape the limit only through a different assumption. If the known flaws are a random sample of all flaws, faint ones included, the share of known flaws found estimates completeness, and V2 uses this. Planted flaws that are easier or harder than real ones break the assumption, and the data cannot reveal it.
+\end{remark}
+
+\begin{remark}
+The limit runs in one direction. False findings, which the estimators cannot tell from real ones, add apparent singletons and push estimates up rather than down; Section~\ref{sec:res-robust} shows that this second failure is at least as large in practice.
+\end{remark}
