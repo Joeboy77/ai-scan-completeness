@@ -39,7 +39,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.corrected import fit as corrected  # noqa: E402
+from src.corrected import fit_isolated as corrected  # noqa: E402
 from src.estimators import chao2, frequency_counts  # noqa: E402
 from src.loglinear import fit as loglinear  # noqa: E402
 from src.scoring import score  # noqa: E402

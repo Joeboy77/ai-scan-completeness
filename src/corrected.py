@@ -130,3 +130,32 @@ def fit(found_sets, scan_models, draws=2000, tune=2000, chains=4,
             "max_rhat": float(summ["r_hat"].max()),
             "min_ess": float(summ["ess_bulk"].min()),
             "status": "ok", "N_draws": N, "M": M}
+
+
+# ---------------------------------------------------------------------------
+# Running many fits in one program: each fit compiles a new model, and the
+# compiled code is never freed (about 30 MB per fit, measured). After a few
+# hundred fits the machine runs out of memory and the program is killed.
+# fit_isolated runs each fit in a worker process that is replaced every
+# WORKER_FITS fits, which returns the memory. Results are identical: each fit
+# is seeded the same way.
+WORKER_FITS = 10
+_POOL = None
+
+
+def _fit_worker(args, kwargs):
+    import warnings
+    warnings.filterwarnings("ignore")
+    r = fit(*args, **kwargs)
+    r.pop("N_draws", None)  # large, not needed by the scripts
+    return r
+
+
+def fit_isolated(*args, **kwargs):
+    global _POOL
+    import multiprocessing
+    from concurrent.futures import ProcessPoolExecutor
+    if _POOL is None:
+        _POOL = ProcessPoolExecutor(max_workers=1, max_tasks_per_child=WORKER_FITS,
+                                    mp_context=multiprocessing.get_context("spawn"))
+    return _POOL.submit(_fit_worker, args, kwargs).result()
