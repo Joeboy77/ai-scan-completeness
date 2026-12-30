@@ -1,0 +1,41 @@
+{
+ "run_id": "flaskbb-cdiv-r1",
+ "app": "flaskbb",
+ "condition": "cdiv",
+ "rep": "r1",
+ "attempt_tag": "flaskbb-cdiv-r1",
+ "N_seed": 12,
+ "seed_recall_strict": "10/12",
+ "seed_recall_loose": "12/12",
+ "merged": {
+  "S_obs": 0
+ },
+ "pre_merge_freqs": {
+  "S_obs": 33,
+  "lenses": [
+   "L0-comprehensive",
+   "L1-dataflow",
+   "L2-threatmodel",
+   "L3-asvs",
+   "L4-sinkclass",
+   "L5-businessflow"
+  ],
+  "per_lens_counts": {
+   "L0-comprehensive": 7,
+   "L1-dataflow": 9,
+   "L2-threatmodel": 6,
+   "L3-asvs": 7,
+   "L4-sinkclass": 4,
+   "L5-businessflow": 6
+  },
+  "incidence_freqs": {
+   "1": 27,
+   "2": 6,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0
+  }
+ },
+ "final_union_empty": true
+}

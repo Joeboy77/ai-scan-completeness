@@ -1,0 +1,58 @@
+{
+ "run_id": "rubygems-cdiv-r1",
+ "app": "rubygems",
+ "condition": "cdiv",
+ "rep": "r1",
+ "attempt_tag": "rubygems-cdiv-r1",
+ "N_seed": 10,
+ "seed_recall_strict": "10/10",
+ "seed_recall_loose": "10/10",
+ "merged": {
+  "S_obs": 29,
+  "Q1": 14,
+  "Q2": 4,
+  "T": 8,
+  "V_hat_chao2": 50.44,
+  "C_hat": 0.575,
+  "C_hat_bc": 0.646,
+  "C_hat_ci95": [
+   0.264,
+   0.836
+  ],
+  "good_turing": 0.759
+ },
+ "pre_merge_freqs": {
+  "S_obs": 39,
+  "lenses": [
+   "L0-comprehensive",
+   "L1-dataflow",
+   "L2-threatmodel",
+   "L3-asvs",
+   "L4-sinkclass",
+   "L5-businessflow",
+   "L6-dependency-cve",
+   "L7-authn-session"
+  ],
+  "per_lens_counts": {
+   "L0-comprehensive": 9,
+   "L1-dataflow": 10,
+   "L2-threatmodel": 6,
+   "L3-asvs": 6,
+   "L4-sinkclass": 10,
+   "L5-businessflow": 6,
+   "L6-dependency-cve": 5,
+   "L7-authn-session": 4
+  },
+  "incidence_freqs": {
+   "1": 27,
+   "2": 7,
+   "3": 5,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0,
+   "8": 0
+  }
+ },
+ "final_union_empty": false
+}

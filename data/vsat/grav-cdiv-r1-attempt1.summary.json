@@ -1,0 +1,47 @@
+{
+ "run_id": "grav-cdiv-r1",
+ "app": "grav",
+ "condition": "cdiv",
+ "rep": "r1",
+ "attempt_tag": "grav-cdiv-r1-attempt1",
+ "N_seed": 12,
+ "seed_recall_strict": "2/12",
+ "seed_recall_loose": "8/12",
+ "merged": {
+  "S_obs": 0
+ },
+ "pre_merge_freqs": {
+  "S_obs": 44,
+  "lenses": [
+   "L0-comprehensive",
+   "L1-dataflow",
+   "L2-threatmodel",
+   "L3-asvs",
+   "L4-sinkclass",
+   "L5-businessflow",
+   "L6-config-deps",
+   "L7-auth-csrf"
+  ],
+  "per_lens_counts": {
+   "L0-comprehensive": 10,
+   "L1-dataflow": 10,
+   "L2-threatmodel": 8,
+   "L3-asvs": 12,
+   "L4-sinkclass": 11,
+   "L5-businessflow": 7,
+   "L6-config-deps": 7,
+   "L7-auth-csrf": 7
+  },
+  "incidence_freqs": {
+   "1": 32,
+   "2": 5,
+   "3": 2,
+   "4": 4,
+   "5": 1,
+   "6": 0,
+   "7": 0,
+   "8": 0
+  }
+ },
+ "final_union_empty": true
+}

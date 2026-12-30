@@ -1,0 +1,23 @@
+{
+ "run_id": "djangonv-chom-r1",
+ "app": "djangonv",
+ "condition": "chom",
+ "rep": "r1",
+ "attempt_tag": "djangonv-chom-r1",
+ "N_seed": 15,
+ "seed_recall_strict": "13/15",
+ "seed_recall_loose": "15/15",
+ "merged": {
+  "S_obs": 20,
+  "Q1": 4,
+  "Q2": 0,
+  "T": 8,
+  "V_hat_chao2": 25.25,
+  "C_hat": 0.792,
+  "C_hat_bc": 0.792,
+  "C_hat_ci95": null,
+  "good_turing": 0.966
+ },
+ "pre_merge_freqs": {},
+ "final_union_empty": false
+}

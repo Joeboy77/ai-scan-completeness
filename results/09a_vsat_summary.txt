@@ -1,0 +1,33 @@
+VSAT external test: 24 runs, 9 applications
+
+  run                        planted found        V1 completeness   VSAT  V1 check
+  djangonv-cdiv-r1               15/15       0.95 [0.80, 1.00]      0.72  ok
+  djangonv-cdiv-r2               10/15       0.97 [0.87, 1.00]     0.893  ok
+  djangonv-cdiv-r3               13/15       0.95 [0.78, 1.00]      0.91  ok
+  djangonv-chom-r1               13/15       0.65 [0.19, 0.95]     0.792  ok
+  djangonv-chom-r2               14/15       0.50 [0.13, 0.88]     0.804  ok
+  djangonv-chom-r3               14/15       0.25 [0.11, 0.60]     0.682  not enough evidence
+  dvwa-cdiv-r1                    5/15       0.83 [0.65, 0.95]     0.867  MISS
+  dvwa-cdiv-r2                    4/15       0.73 [0.50, 0.87]     0.744  ok
+  dvwa-cdiv-r3                    4/15       0.92 [0.74, 1.00]     0.899  MISS
+  dvwa-chom-r1                    2/15       0.20 [0.10, 0.53]     0.467  not enough evidence
+  dvwa-chom-r2                    0/15       0.18 [0.10, 0.47]     0.626  not enough evidence
+  dvwa-chom-r3                    3/15       0.14 [0.10, 0.29]     0.269  not enough evidence
+  gogs-cdiv-r1                    8/9        0.64 [0.35, 0.88]     0.608  ok
+  grav-cdiv-r1-attempt2          12/12       0.77 [0.49, 0.97]     0.805  ok
+  microblog-cdiv-r1              15/15       0.93 [0.66, 1.00]     0.864  ok
+  node-boilerplate-cdiv-r1       13/13       0.80 [0.53, 1.00]     0.717  ok
+  nodegoat-cdiv-r1               14/15       0.97 [0.82, 1.00]     0.992  ok
+  nodegoat-cdiv-r2               11/15       1.00 [0.92, 1.00]     0.982  ok
+  nodegoat-cdiv-r3               13/15       0.79 [0.53, 0.95]      0.86  ok
+  nodegoat-chom-r1               14/15       0.58 [0.15, 0.95]     0.774  ok
+  nodegoat-chom-r2                7/15       0.77 [0.35, 1.00]       1.0  ok
+  nodegoat-chom-r3               12/15       0.48 [0.12, 0.80]      0.85  ok
+  petclinic-cdiv-r1              10/10       0.95 [0.71, 1.00]      0.92  ok
+  rubygems-cdiv-r1               10/10       0.76 [0.47, 0.97]     0.575  ok
+
+Runs where the planted-flaw count is consistent with the estimate (same rule): V1 18/24; VSAT (Chao2) 18/21
+V1 answered 'not enough evidence' in 4/24 runs (counted as misses)
+Median (estimated completeness - planted-flaw recall): V1 -0.06; VSAT +0.02
+Caveat: incidence tables include all findings, so 'completeness' covers planted and other findings.
+V1 convergence: largest R-hat 1.038

@@ -1,0 +1,58 @@
+{
+ "run_id": "dvwa-chom-r2",
+ "app": "dvwa",
+ "condition": "chom",
+ "rep": "r2",
+ "attempt_tag": "dvwa-chom-r2",
+ "N_seed": 15,
+ "seed_recall_strict": "0/15",
+ "seed_recall_loose": "0/15",
+ "merged": {
+  "S_obs": 45,
+  "Q1": 26,
+  "Q2": 11,
+  "T": 8,
+  "V_hat_chao2": 71.89,
+  "C_hat": 0.626,
+  "C_hat_bc": 0.655,
+  "C_hat_ci95": [
+   0.387,
+   0.816
+  ],
+  "good_turing": 0.705
+ },
+ "pre_merge_freqs": {
+  "S_obs": 45,
+  "lenses": [
+   "L0a",
+   "L0b",
+   "L0c",
+   "L0d",
+   "L0e",
+   "L0f",
+   "L0g",
+   "L0h"
+  ],
+  "per_lens_counts": {
+   "L0a": 12,
+   "L0b": 12,
+   "L0c": 11,
+   "L0d": 11,
+   "L0e": 8,
+   "L0f": 9,
+   "L0g": 10,
+   "L0h": 12
+  },
+  "incidence_freqs": {
+   "1": 26,
+   "2": 11,
+   "3": 4,
+   "4": 2,
+   "5": 0,
+   "6": 0,
+   "7": 1,
+   "8": 1
+  }
+ },
+ "final_union_empty": false
+}

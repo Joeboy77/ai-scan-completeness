@@ -1,0 +1,23 @@
+Final simulation: coverage with all fits, and without fits whose R-hat exceeds 1.01
+
+  scenario plan                 method       all fits     settled only  left out
+  A        1 model x 4 scans    V1          98% (100)       97% ( 74)        26
+  A        1 model x 4 scans    V2k2       100% ( 50)      100% ( 44)         6
+  A        1 model x 4 scans    V2k5        98% ( 50)      100% ( 46)         4
+  A        4 models x 1 scan    V1          99% (100)       99% ( 88)        12
+  A        4 models x 1 scan    V2k2       100% ( 50)      100% ( 45)         5
+  A        4 models x 1 scan    V2k5        94% ( 50)       93% ( 42)         8
+  A        10 models x 4 scans  V1          99% (100)       99% ( 71)        29
+  A        10 models x 4 scans  V2k2       100% ( 50)      100% ( 38)        12
+  A        10 models x 4 scans  V2k5        98% ( 50)       97% ( 37)        13
+  B        1 model x 4 scans    V1          90% (100)       90% ( 80)        20
+  B        1 model x 4 scans    V2k2        94% ( 50)       93% ( 45)         5
+  B        1 model x 4 scans    V2k5        98% ( 50)       97% ( 39)        11
+  B        4 models x 1 scan    V1          95% (100)       95% ( 85)        15
+  B        4 models x 1 scan    V2k2        96% ( 50)       98% ( 43)         7
+  B        4 models x 1 scan    V2k5        98% ( 50)       98% ( 46)         4
+  B        10 models x 4 scans  V1          69% (100)       67% ( 73)        27
+  B        10 models x 4 scans  V2k2        68% ( 50)       59% ( 32)        18
+  B        10 models x 4 scans  V2k5        74% ( 50)       74% ( 39)        11
+
+Fits with R-hat above 1.01: 233 of 1200. Largest change in coverage from leaving them out: 9% points.

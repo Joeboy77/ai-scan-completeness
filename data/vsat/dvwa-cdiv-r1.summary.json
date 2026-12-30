@@ -1,0 +1,26 @@
+{
+ "run_id": "dvwa-cdiv-r1",
+ "app": "dvwa",
+ "condition": "cdiv",
+ "rep": "r1",
+ "attempt_tag": "dvwa-cdiv-r1",
+ "N_seed": 15,
+ "seed_recall_strict": "5/15",
+ "seed_recall_loose": "5/15",
+ "merged": {
+  "S_obs": 40,
+  "Q1": 14,
+  "Q2": 14,
+  "T": 8,
+  "V_hat_chao2": 46.12,
+  "C_hat": 0.867,
+  "C_hat_bc": 0.883,
+  "C_hat_ci95": [
+   0.647,
+   0.959
+  ],
+  "good_turing": 0.829
+ },
+ "pre_merge_freqs": {},
+ "final_union_empty": false
+}

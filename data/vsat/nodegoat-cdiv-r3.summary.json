@@ -1,0 +1,58 @@
+{
+ "run_id": "nodegoat-cdiv-r3",
+ "app": "nodegoat",
+ "condition": "cdiv",
+ "rep": "r3",
+ "attempt_tag": "nodegoat-cdiv-r3",
+ "N_seed": 15,
+ "seed_recall_strict": "13/15",
+ "seed_recall_loose": "15/15",
+ "merged": {
+  "S_obs": 38,
+  "Q1": 13,
+  "Q2": 12,
+  "T": 8,
+  "V_hat_chao2": 44.16,
+  "C_hat": 0.86,
+  "C_hat_bc": 0.879,
+  "C_hat_ci95": [
+   0.627,
+   0.958
+  ],
+  "good_turing": 0.851
+ },
+ "pre_merge_freqs": {
+  "S_obs": 68,
+  "lenses": [
+   "L0-comprehensive",
+   "L1-dataflow",
+   "L2-threatmodel",
+   "L3-asvs",
+   "L4-sinkclass",
+   "L5-businessflow",
+   "L6-config-deps",
+   "L7-template-auth"
+  ],
+  "per_lens_counts": {
+   "L0-comprehensive": 10,
+   "L1-dataflow": 13,
+   "L2-threatmodel": 7,
+   "L3-asvs": 18,
+   "L4-sinkclass": 16,
+   "L5-businessflow": 8,
+   "L6-config-deps": 11,
+   "L7-template-auth": 10
+  },
+  "incidence_freqs": {
+   "1": 48,
+   "2": 18,
+   "3": 1,
+   "4": 0,
+   "5": 0,
+   "6": 1,
+   "7": 0,
+   "8": 0
+  }
+ },
+ "final_union_empty": false
+}

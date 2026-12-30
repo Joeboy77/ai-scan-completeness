@@ -1,0 +1,55 @@
+{
+ "run_id": "nodegoat-chom-r2",
+ "app": "nodegoat",
+ "condition": "chom",
+ "rep": "r2",
+ "attempt_tag": "nodegoat-chom-r2",
+ "N_seed": 15,
+ "seed_recall_strict": "7/15",
+ "seed_recall_loose": "10/15",
+ "merged": {
+  "S_obs": 17,
+  "Q1": 0,
+  "Q2": 0,
+  "T": 8,
+  "V_hat_chao2": 17.0,
+  "C_hat": 1.0,
+  "C_hat_bc": 1.0,
+  "C_hat_ci95": null,
+  "good_turing": 1.0
+ },
+ "pre_merge_freqs": {
+  "S_obs": 30,
+  "lenses": [
+   "L0a",
+   "L0b",
+   "L0c",
+   "L0d",
+   "L0e",
+   "L0f",
+   "L0g",
+   "L0h"
+  ],
+  "per_lens_counts": {
+   "L0a": 13,
+   "L0b": 15,
+   "L0c": 12,
+   "L0d": 12,
+   "L0e": 14,
+   "L0f": 15,
+   "L0g": 14,
+   "L0h": 12
+  },
+  "incidence_freqs": {
+   "1": 11,
+   "2": 2,
+   "3": 2,
+   "4": 6,
+   "5": 2,
+   "6": 1,
+   "7": 2,
+   "8": 4
+  }
+ },
+ "final_union_empty": false
+}

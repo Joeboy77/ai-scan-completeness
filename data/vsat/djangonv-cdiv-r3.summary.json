@@ -1,0 +1,58 @@
+{
+ "run_id": "djangonv-cdiv-r3",
+ "app": "djangonv",
+ "condition": "cdiv",
+ "rep": "r3",
+ "attempt_tag": "djangonv-cdiv-r3",
+ "N_seed": 15,
+ "seed_recall_strict": "13/15",
+ "seed_recall_loose": "15/15",
+ "merged": {
+  "S_obs": 40,
+  "Q1": 9,
+  "Q2": 9,
+  "T": 8,
+  "V_hat_chao2": 43.94,
+  "C_hat": 0.91,
+  "C_hat_bc": 0.927,
+  "C_hat_ci95": [
+   0.692,
+   0.979
+  ],
+  "good_turing": 0.92
+ },
+ "pre_merge_freqs": {
+  "S_obs": 50,
+  "lenses": [
+   "L0-comprehensive",
+   "L1-dataflow",
+   "L2-threatmodel",
+   "L3-asvs",
+   "L4-sinkclass",
+   "L5-businessflow",
+   "L6-config-deps",
+   "L7-stored-xss"
+  ],
+  "per_lens_counts": {
+   "L0-comprehensive": 12,
+   "L1-dataflow": 14,
+   "L2-threatmodel": 11,
+   "L3-asvs": 12,
+   "L4-sinkclass": 17,
+   "L5-businessflow": 13,
+   "L6-config-deps": 14,
+   "L7-stored-xss": 7
+  },
+  "incidence_freqs": {
+   "1": 31,
+   "2": 8,
+   "3": 8,
+   "4": 2,
+   "5": 1,
+   "6": 0,
+   "7": 0,
+   "8": 0
+  }
+ },
+ "final_union_empty": false
+}

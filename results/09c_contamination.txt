@@ -1,0 +1,8 @@
+Training-data check: are older CVEs found more often?
+
+Condition context: 95 CVEs
+  Spearman correlation, fix date vs share of scans finding the CVE: -0.42 (95% bootstrap -0.58 to -0.22); a negative value means older CVEs are found more often
+  Oldest third found by 42% of scans on average; newest third by 16%
+Condition no-context: 95 CVEs
+  Spearman correlation, fix date vs share of scans finding the CVE: -0.38 (95% bootstrap -0.55 to -0.19); a negative value means older CVEs are found more often
+  Oldest third found by 42% of scans on average; newest third by 16%

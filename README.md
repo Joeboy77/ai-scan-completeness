@@ -21,6 +21,10 @@ planted flaws (`known=`).
 | 6 | `python scripts/06_variants_dev.py` | `results/06_dev_*` (V1 wider prior, V2 plus known flaws; about 70 minutes) |
 | 7 | GitHub Actions: **Final simulation** workflow (or `python scripts/07_final_simulation.py --scenario A`) | `results/07_sim_*` (final simulation with the locked methods; scenarios A and B run side by side, about 2.5 hours) |
 | 8 | GitHub Actions: **Test repositories** workflow (run once, after the `plan-locked` tag) | `results/08_test_*` (the locked analysis on the six test repositories) |
+| 9a | `python scripts/09a_vsat_external.py` | `results/09a_vsat*` (external test on VSAT, about 30 minutes) |
+| 9c | `python scripts/09c_contamination.py` | `results/09c_*` (are older CVEs found more often?) |
+| 9d | `python scripts/09d_hand_check.py --make`, fill in the sheet, then `--score` | `results/09d_*` (hand check of the judge) |
+| 9e | `python scripts/09e_convergence.py` | `results/09e_convergence.txt` (simulation without unsettled fits) |
 
 ## Requirements
 
@@ -28,6 +32,9 @@ Steps 0 to 2 need only Python 3.10 or later. Steps 3 and later need the packages
 `requirements.txt`: `pip install -r requirements.txt`.
 
 ## Data
+
+VSAT per-run tables (Hirashima, 2026), CC BY 4.0, in `data/vsat/` (see `data/vsat/SOURCE.md`).
+
 
 HoF-Bench (Simecek et al., 2026), Apache-2.0 licence,
 https://github.com/weareaisle/HoF-Bench, commit

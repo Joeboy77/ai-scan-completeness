@@ -1,0 +1,58 @@
+{
+ "run_id": "microblog-cdiv-r1",
+ "app": "microblog",
+ "condition": "cdiv",
+ "rep": "r1",
+ "attempt_tag": "microblog-cdiv-r1",
+ "N_seed": 15,
+ "seed_recall_strict": "15/15",
+ "seed_recall_loose": "15/15",
+ "merged": {
+  "S_obs": 25,
+  "Q1": 6,
+  "Q2": 4,
+  "T": 8,
+  "V_hat_chao2": 28.94,
+  "C_hat": 0.864,
+  "C_hat_bc": 0.905,
+  "C_hat_ci95": [
+   0.531,
+   0.973
+  ],
+  "good_turing": 0.919
+ },
+ "pre_merge_freqs": {
+  "S_obs": 38,
+  "lenses": [
+   "L0-comprehensive",
+   "L1-dataflow",
+   "L2-threatmodel",
+   "L3-asvs",
+   "L4-sinkclass",
+   "L5-businessflow",
+   "L6-dependency-cve",
+   "L7-configuration"
+  ],
+  "per_lens_counts": {
+   "L0-comprehensive": 11,
+   "L1-dataflow": 11,
+   "L2-threatmodel": 9,
+   "L3-asvs": 13,
+   "L4-sinkclass": 10,
+   "L5-businessflow": 8,
+   "L6-dependency-cve": 7,
+   "L7-configuration": 8
+  },
+  "incidence_freqs": {
+   "1": 22,
+   "2": 8,
+   "3": 2,
+   "4": 4,
+   "5": 2,
+   "6": 0,
+   "7": 0,
+   "8": 0
+  }
+ },
+ "final_union_empty": false
+}

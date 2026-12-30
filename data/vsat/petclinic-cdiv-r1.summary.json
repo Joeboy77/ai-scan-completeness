@@ -1,0 +1,58 @@
+{
+ "run_id": "petclinic-cdiv-r1",
+ "app": "petclinic",
+ "condition": "cdiv",
+ "rep": "r1",
+ "attempt_tag": "petclinic-cdiv-r1",
+ "N_seed": 10,
+ "seed_recall_strict": "10/10",
+ "seed_recall_loose": "10/10",
+ "merged": {
+  "S_obs": 20,
+  "Q1": 4,
+  "Q2": 4,
+  "T": 8,
+  "V_hat_chao2": 21.75,
+  "C_hat": 0.92,
+  "C_hat_bc": 0.95,
+  "C_hat_ci95": [
+   0.608,
+   0.988
+  ],
+  "good_turing": 0.929
+ },
+ "pre_merge_freqs": {
+  "S_obs": 41,
+  "lenses": [
+   "L0-comprehensive",
+   "L1-dataflow",
+   "L2-threatmodel",
+   "L3-asvs",
+   "L4-sinkclass",
+   "L5-businessflow",
+   "L6-deps",
+   "L7-config"
+  ],
+  "per_lens_counts": {
+   "L0-comprehensive": 10,
+   "L1-dataflow": 8,
+   "L2-threatmodel": 7,
+   "L3-asvs": 10,
+   "L4-sinkclass": 9,
+   "L5-businessflow": 7,
+   "L6-deps": 5,
+   "L7-config": 5
+  },
+  "incidence_freqs": {
+   "1": 30,
+   "2": 5,
+   "3": 4,
+   "4": 2,
+   "5": 0,
+   "6": 0,
+   "7": 0,
+   "8": 0
+  }
+ },
+ "final_union_empty": false
+}

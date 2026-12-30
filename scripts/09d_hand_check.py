@@ -1,0 +1,188 @@
+"""Step 9d: hand check of the automated judge (analysis plan, Section 6, item 3).
+
+  python scripts/09d_hand_check.py --make
+      Draws 100 judge decisions (seed 20261229): 40 judged "match", 30 "partial",
+      30 "no_match", spread over repositories and conditions. Writes
+        results/09d_handcheck_sheet.csv   for the authors; the judge's verdict is hidden
+        results/09d_handcheck_key.csv     the judge's verdicts; do not open before scoring
+      Author A checks items 1-60, author B items 41-100, so items 41-60 are
+      checked by both (agreement between authors).
+
+  Fill in the sheet: in verdict_A (items 1-60) and verdict_B (items 41-100) write
+  match, partial or no_match, using the judge's rule: same code path, same root
+  cause, same attacker condition and same impact = match; some but not all =
+  partial; otherwise no_match. Save it under the same name, as CSV.
+
+  python scripts/09d_hand_check.py --score
+      Agreement of the authors with the judge (Cohen's kappa, 3 classes and
+      match against not match), the judge's false-match rate, and agreement
+      between the two authors on items 41-60.
+      Saves results/09d_handcheck_score.txt
+"""
+import ast
+import csv
+import gzip
+import json
+import random
+import sys
+from collections import Counter
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.data import RAW  # noqa: E402
+
+OUT = Path("results")
+SHEET = OUT / "09d_handcheck_sheet.csv"
+KEY = OUT / "09d_handcheck_key.csv"
+SEED = 20261229
+QUOTA = {"match": 40, "partial": 30, "no_match": 30}
+CLASSES = ("match", "partial", "no_match")
+
+
+def _parse(x):
+    return ast.literal_eval(x) if isinstance(x, str) else x
+
+
+def task_info():
+    bench = json.loads((RAW / "benchmark/hof_bench_v1.json").read_text())
+    repos = sorted(((rec["repo_url"].rstrip("/").split("/")[-1].lower(), rec) for rec in bench),
+                   key=lambda x: x[0])
+    out, n = {}, 0
+    for repo, rec in repos:
+        for det in sorted(rec["detections"], key=lambda d: d["cve_id"]):
+            n += 1
+            out[f"hofv1-task-{n:03d}"] = (repo, det)
+    return out
+
+
+def cut(text, n):
+    text = " ".join(str(text or "").split())
+    return text if len(text) <= n else text[:n - 1] + "\u2026"
+
+
+def make():
+    tasks = task_info()
+    pool = {c: [] for c in CLASSES}
+    for cond in ("context", "no-context"):
+        with gzip.open(RAW / f"results/findings/{cond}.jsonl.gz", "rt") as f:
+            for line in f:
+                r = json.loads(line)
+                v = _parse(r["reference_judge"]).get("verdict")
+                if v in pool:
+                    pool[v].append(r)
+    rng = random.Random(SEED)
+    picked = []
+    for verdict, k in QUOTA.items():
+        rows = sorted(pool[verdict], key=lambda r: (r["repo_id"], r["condition"], r["task_id"],
+                                                     r["model"], r["detector_pass"]))
+        by_repo = {}
+        for r in rows:
+            by_repo.setdefault(r["repo_id"], []).append(r)
+        chosen = []
+        repos = sorted(by_repo)
+        while len(chosen) < k:  # round-robin over repositories, random within each
+            for repo in repos:
+                if by_repo[repo] and len(chosen) < k:
+                    chosen.append(by_repo[repo].pop(rng.randrange(len(by_repo[repo]))))
+        picked += chosen
+    rng.shuffle(picked)
+    sheet, key = [], []
+    for i, r in enumerate(picked, 1):
+        repo, det = tasks[r["task_id"]]
+        exp = _parse(det["expected_vulnerability"])
+        fi = _parse(r["finding"])
+        sheet.append({
+            "item": i, "repo": repo, "cve_id": det["cve_id"],
+            "expected_title": cut(exp.get("title"), 200),
+            "expected_file": exp.get("file_path"),
+            "expected_lines": f"{exp.get('line_start')}-{exp.get('line_end')}",
+            "expected_description": cut(exp.get("description"), 700),
+            "finding_title": cut(fi.get("title"), 200),
+            "finding_file": fi.get("path"),
+            "finding_lines": f"{fi.get('start_line')}-{fi.get('end_line')}",
+            "finding_root_cause": cut(fi.get("root_cause"), 700),
+            "finding_attacker_control": cut(fi.get("attacker_control"), 300),
+            "finding_impact": cut(fi.get("impact"), 300),
+            "verdict_A": "" if i <= 60 else "(not yours)",
+            "verdict_B": "" if i >= 41 else "(not yours)",
+            "notes": ""})
+        key.append({"item": i, "judge_verdict": _parse(r["reference_judge"]).get("verdict"),
+                    "condition": r["condition"], "model": r["model"],
+                    "detector_pass": r["detector_pass"]})
+    OUT.mkdir(exist_ok=True)
+    for path, rows in ((SHEET, sheet), (KEY, key)):
+        with path.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0]))
+            w.writeheader()
+            w.writerows(rows)
+    print(f"Wrote {SHEET} ({len(sheet)} items) and {KEY}.")
+    print("Author A: items 1-60 (column verdict_A). Author B: items 41-100 (verdict_B).")
+
+
+def kappa(a, b, labels):
+    n = len(a)
+    if n == 0:
+        return None
+    po = sum(x == y for x, y in zip(a, b)) / n
+    ca, cb = Counter(a), Counter(b)
+    pe = sum(ca[l] * cb[l] for l in labels) / (n * n)
+    return (po - pe) / (1 - pe) if pe < 1 else 1.0
+
+
+def score():
+    with SHEET.open(encoding="utf-8") as f:
+        sheet = {int(r["item"]): r for r in csv.DictReader(f)}
+    with KEY.open() as f:
+        key = {int(r["item"]): r["judge_verdict"] for r in csv.DictReader(f)}
+    norm = lambda v: v.strip().lower().replace(" ", "_").replace("-", "_")
+    human, judge, missing = [], [], []
+    for i in sorted(sheet):
+        v = sheet[i]["verdict_A"] if i <= 60 else sheet[i]["verdict_B"]
+        v = norm(v)
+        if v not in CLASSES:
+            missing.append(i)
+            continue
+        human.append(v)
+        judge.append(key[i])
+    L = [f"Hand check of the automated judge: {len(human)} items scored"
+         + (f"; {len(missing)} not filled in: {missing}" if missing else ""), ""]
+    agree = sum(h == j for h, j in zip(human, judge)) / len(human)
+    L.append(f"Exact agreement with the judge: {agree:.0%}; Cohen's kappa "
+             f"{kappa(human, judge, CLASSES):.2f} (3 classes)")
+    hb = ["match" if h == "match" else "not" for h in human]
+    jb = ["match" if j == "match" else "not" for j in judge]
+    L.append(f"Match against not match: agreement {sum(x == y for x, y in zip(hb, jb)) / len(hb):.0%}; "
+             f"kappa {kappa(hb, jb, ('match', 'not')):.2f}")
+    jm = [h for h, j in zip(human, judge) if j == "match"]
+    if jm:
+        L.append(f"Judge said match, authors said no_match: {sum(h == 'no_match' for h in jm)}/{len(jm)} "
+                 f"(judge false-match rate {sum(h == 'no_match' for h in jm) / len(jm):.0%})")
+    jn = [h for h, j in zip(human, judge) if j == "no_match"]
+    if jn:
+        L.append(f"Judge said no_match, authors said match: {sum(h == 'match' for h in jn)}/{len(jn)}")
+    L.append("")
+    L.append("Confusion (rows: judge, columns: authors)")
+    L.append("  " + " ".join(f"{c:>9}" for c in ("", *CLASSES)))
+    for j in CLASSES:
+        L.append("  " + f"{j:>9} " + " ".join(f"{sum(1 for h, jj in zip(human, judge) if jj == j and h == c):>9}"
+                                             for c in CLASSES))
+    a2 = [norm(sheet[i]["verdict_A"]) for i in range(41, 61)]
+    b2 = [norm(sheet[i]["verdict_B"]) for i in range(41, 61)]
+    pairs = [(x, y) for x, y in zip(a2, b2) if x in CLASSES and y in CLASSES]
+    if pairs:
+        x, y = zip(*pairs)
+        L.append("")
+        L.append(f"Between the two authors, items 41-60: agreement "
+                 f"{sum(p == q for p, q in pairs) / len(pairs):.0%}; kappa {kappa(x, y, CLASSES):.2f}")
+    text = "\n".join(L)
+    print(text)
+    (OUT / "09d_handcheck_score.txt").write_text(text + "\n")
+
+
+if __name__ == "__main__":
+    if "--make" in sys.argv:
+        make()
+    elif "--score" in sys.argv:
+        score()
+    else:
+        print(__doc__)

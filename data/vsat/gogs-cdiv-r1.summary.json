@@ -1,0 +1,26 @@
+{
+ "run_id": "gogs-cdiv-r1",
+ "app": "gogs",
+ "condition": "cdiv",
+ "rep": "r1",
+ "attempt_tag": "gogs-cdiv-r1",
+ "N_seed": 9,
+ "seed_recall_strict": "8/9",
+ "seed_recall_loose": "9/9",
+ "merged": {
+  "S_obs": 28,
+  "Q1": 17,
+  "Q2": 7,
+  "T": 8,
+  "V_hat_chao2": 46.06,
+  "C_hat": 0.608,
+  "C_hat_bc": 0.653,
+  "C_hat_ci95": [
+   0.323,
+   0.834
+  ],
+  "good_turing": 0.614
+ },
+ "pre_merge_freqs": {},
+ "final_union_empty": false
+}

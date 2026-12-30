@@ -1,0 +1,58 @@
+{
+ "run_id": "dvwa-cdiv-r2",
+ "app": "dvwa",
+ "condition": "cdiv",
+ "rep": "r2",
+ "attempt_tag": "dvwa-cdiv-r2",
+ "N_seed": 15,
+ "seed_recall_strict": "4/15",
+ "seed_recall_loose": "5/15",
+ "merged": {
+  "S_obs": 66,
+  "Q1": 33,
+  "Q2": 21,
+  "T": 8,
+  "V_hat_chao2": 88.69,
+  "C_hat": 0.744,
+  "C_hat_bc": 0.759,
+  "C_hat_ci95": [
+   0.551,
+   0.873
+  ],
+  "good_turing": 0.716
+ },
+ "pre_merge_freqs": {
+  "S_obs": 78,
+  "lenses": [
+   "L0-comprehensive",
+   "L1-dataflow",
+   "L2-threatmodel",
+   "L3-asvs",
+   "L4-sinkclass",
+   "L5-businessflow",
+   "L6-medium-bypass",
+   "L7-config-deps"
+  ],
+  "per_lens_counts": {
+   "L0-comprehensive": 11,
+   "L1-dataflow": 14,
+   "L2-threatmodel": 10,
+   "L3-asvs": 16,
+   "L4-sinkclass": 13,
+   "L5-businessflow": 10,
+   "L6-medium-bypass": 16,
+   "L7-config-deps": 9
+  },
+  "incidence_freqs": {
+   "1": 66,
+   "2": 9,
+   "3": 3,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0,
+   "8": 0
+  }
+ },
+ "final_union_empty": false
+}

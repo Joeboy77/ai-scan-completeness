@@ -1,0 +1,58 @@
+{
+ "run_id": "djangonv-chom-r2",
+ "app": "djangonv",
+ "condition": "chom",
+ "rep": "r2",
+ "attempt_tag": "djangonv-chom-r2",
+ "N_seed": 15,
+ "seed_recall_strict": "14/15",
+ "seed_recall_loose": "15/15",
+ "merged": {
+  "S_obs": 22,
+  "Q1": 7,
+  "Q2": 4,
+  "T": 8,
+  "V_hat_chao2": 27.36,
+  "C_hat": 0.804,
+  "C_hat_bc": 0.857,
+  "C_hat_ci95": [
+   0.444,
+   0.955
+  ],
+  "good_turing": 0.911
+ },
+ "pre_merge_freqs": {
+  "S_obs": 22,
+  "lenses": [
+   "L0a",
+   "L0b",
+   "L0c",
+   "L0d",
+   "L0e",
+   "L0f",
+   "L0g",
+   "L0h"
+  ],
+  "per_lens_counts": {
+   "L0a": 10,
+   "L0b": 11,
+   "L0c": 9,
+   "L0d": 10,
+   "L0e": 8,
+   "L0f": 10,
+   "L0g": 10,
+   "L0h": 10
+  },
+  "incidence_freqs": {
+   "1": 8,
+   "2": 3,
+   "3": 1,
+   "4": 1,
+   "5": 3,
+   "6": 2,
+   "7": 2,
+   "8": 2
+  }
+ },
+ "final_union_empty": false
+}

@@ -1,0 +1,58 @@
+{
+ "run_id": "node-boilerplate-cdiv-r1",
+ "app": "node-boilerplate",
+ "condition": "cdiv",
+ "rep": "r1",
+ "attempt_tag": "node-boilerplate-cdiv-r1",
+ "N_seed": 13,
+ "seed_recall_strict": "13/13",
+ "seed_recall_loose": "13/13",
+ "merged": {
+  "S_obs": 20,
+  "Q1": 6,
+  "Q2": 2,
+  "T": 8,
+  "V_hat_chao2": 27.88,
+  "C_hat": 0.717,
+  "C_hat_bc": 0.821,
+  "C_hat_ci95": [
+   0.299,
+   0.938
+  ],
+  "good_turing": 0.919
+ },
+ "pre_merge_freqs": {
+  "S_obs": 61,
+  "lenses": [
+   "L0-comprehensive",
+   "L1-dataflow",
+   "L2-threatmodel",
+   "L3-asvs",
+   "L4-sinkclass",
+   "L5-businessflow",
+   "L6-deps",
+   "L7-config"
+  ],
+  "per_lens_counts": {
+   "L0-comprehensive": 10,
+   "L1-dataflow": 12,
+   "L2-threatmodel": 10,
+   "L3-asvs": 15,
+   "L4-sinkclass": 12,
+   "L5-businessflow": 10,
+   "L6-deps": 9,
+   "L7-config": 10
+  },
+  "incidence_freqs": {
+   "1": 46,
+   "2": 9,
+   "3": 2,
+   "4": 2,
+   "5": 2,
+   "6": 0,
+   "7": 0,
+   "8": 0
+  }
+ },
+ "final_union_empty": false
+}

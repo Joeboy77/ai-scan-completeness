@@ -1,0 +1,26 @@
+{
+ "run_id": "djangonv-cdiv-r2",
+ "app": "djangonv",
+ "condition": "cdiv",
+ "rep": "r2",
+ "attempt_tag": "djangonv-cdiv-r2",
+ "N_seed": 15,
+ "seed_recall_strict": "10/15",
+ "seed_recall_loose": "10/15",
+ "merged": {
+  "S_obs": 33,
+  "Q1": 6,
+  "Q2": 4,
+  "T": 8,
+  "V_hat_chao2": 36.94,
+  "C_hat": 0.893,
+  "C_hat_bc": 0.926,
+  "C_hat_ci95": [
+   0.599,
+   0.979
+  ],
+  "good_turing": 0.938
+ },
+ "pre_merge_freqs": {},
+ "final_union_empty": false
+}

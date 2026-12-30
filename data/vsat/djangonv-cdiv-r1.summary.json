@@ -1,0 +1,58 @@
+{
+ "run_id": "djangonv-cdiv-r1",
+ "app": "djangonv",
+ "condition": "cdiv",
+ "rep": "r1",
+ "attempt_tag": "djangonv-cdiv-r1",
+ "N_seed": 15,
+ "seed_recall_strict": "15/15",
+ "seed_recall_loose": "15/15",
+ "merged": {
+  "S_obs": 36,
+  "Q1": 8,
+  "Q2": 2,
+  "T": 8,
+  "V_hat_chao2": 50.0,
+  "C_hat": 0.72,
+  "C_hat_bc": 0.815,
+  "C_hat_ci95": [
+   0.326,
+   0.932
+  ],
+  "good_turing": 0.933
+ },
+ "pre_merge_freqs": {
+  "S_obs": 53,
+  "lenses": [
+   "L0-comprehensive",
+   "L1-dataflow",
+   "L2-threatmodel",
+   "L3-asvs",
+   "L4-sinkclass",
+   "L5-businessflow",
+   "L6-config",
+   "L7-session"
+  ],
+  "per_lens_counts": {
+   "L0-comprehensive": 12,
+   "L1-dataflow": 14,
+   "L2-threatmodel": 13,
+   "L3-asvs": 15,
+   "L4-sinkclass": 8,
+   "L5-businessflow": 10,
+   "L6-config": 13,
+   "L7-session": 13
+  },
+  "incidence_freqs": {
+   "1": 35,
+   "2": 6,
+   "3": 7,
+   "4": 3,
+   "5": 2,
+   "6": 0,
+   "7": 0,
+   "8": 0
+  }
+ },
+ "final_union_empty": false
+}
