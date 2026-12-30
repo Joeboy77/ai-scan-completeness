@@ -1,0 +1,52 @@
+condition,repo,truth,plan_type,plan_id,scans,found,true_completeness,method,known,est,lo,hi,rel_error,covered,rel_width,interval_score,decision,status,max_rhat,refit,seconds,p_stop80
+no-context,gnutls,8,1 model x 4 scans,"deepseek/deepseek-v4-flash|(1, 2, 3, 4)",4,4,0.5,V1,,8.0,4.0,46.024999999999636,0.0,1,5.2531249999999545,5.2531249999999545,continue,ok,1.0023449100424515,0,17.5,0.238875
+no-context,gnutls,8,1 model x 4 scans,"google/gemini-2.5-flash|(1, 2, 3, 4)",4,1,0.125,V1,,2.0,1.0,24.0,-0.75,1,2.875,2.875,continue,ok,1.001537142146533,0,5.8,0.429
+no-context,gnutls,8,1 model x 4 scans,"google/gemini-3.5-flash|(1, 2, 3, 4)",4,4,0.5,V1,,11.0,4.0,54.0,0.375,1,6.25,6.25,continue,ok,1.002410890546059,0,6.1,0.14175
+no-context,gnutls,8,1 model x 4 scans,"gpt-5.4-mini|(1, 2, 3, 4)",4,3,0.375,V1,,6.0,3.0,42.0,-0.25,1,4.875,4.875,continue,ok,1.0015921680997928,0,6.0,0.1805
+no-context,gnutls,8,1 model x 4 scans,"gpt-5.4-nano|(1, 2, 3, 4)",4,3,0.375,V1,,5.0,3.0,32.0,-0.375,1,3.625,3.625,continue,ok,1.0004503181093027,0,5.9,0.226
+no-context,gnutls,8,1 model x 4 scans,"gpt-5.6-luna|(1, 2, 3, 4)",4,5,0.625,V1,,7.0,5.0,24.0,-0.125,1,2.375,2.375,continue,ok,1.003284326831379,0,5.7,0.4045
+no-context,gnutls,8,1 model x 4 scans,"mistralai/mistral-small-2603|(1, 2, 3, 4)",4,0,0.0,V1,,,,,,0,,,not enough evidence,nothing found,,0,0.0,
+no-context,gnutls,8,1 model x 4 scans,"openai/gpt-oss-120b|(1, 2, 3, 4)",4,1,0.125,V1,,2.0,1.0,24.0,-0.75,1,2.875,2.875,continue,ok,1.001537142146533,0,4.2,0.429
+no-context,gnutls,8,1 model x 4 scans,"openai/gpt-oss-20b|(1, 2, 3, 4)",4,1,0.125,V1,,2.0,1.0,24.0,-0.75,1,2.875,2.875,continue,ok,1.001537142146533,0,4.2,0.429
+no-context,gnutls,8,1 model x 4 scans,"qwen/qwen3.6-35b-a3b|(1, 2, 3, 4)",4,3,0.375,V1,,6.0,3.0,39.0,-0.25,1,4.5,4.5,continue,ok,1.0019239999404717,0,5.7,0.154125
+no-context,gnutls,8,4 models x 1 scan,google/gemini-3.5-flash|openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.6-35b-a3b,4,1,0.125,V1,,1.0,1.0,5.0,-0.875,0,0.5,15.5,continue,ok,1.0011277118247126,0,22.8,0.609375
+no-context,gnutls,8,4 models x 1 scan,google/gemini-3.5-flash|gpt-5.6-luna|openai/gpt-oss-120b|qwen/qwen3.6-35b-a3b,4,5,0.625,V1,,7.0,5.0,21.0,-0.125,1,2.0,2.0,continue,ok,1.0020025486053072,0,11.0,0.438625
+no-context,gnutls,8,4 models x 1 scan,gpt-5.4-nano|openai/gpt-oss-120b|openai/gpt-oss-20b|qwen/qwen3.6-35b-a3b,4,2,0.25,V1,,3.0,2.0,10.0,-0.625,1,1.0,1.0,continue,ok,1.0006526817694967,0,10.6,0.396875
+no-context,gnutls,8,4 models x 1 scan,deepseek/deepseek-v4-flash|gpt-5.4-mini|gpt-5.6-luna|qwen/qwen3.6-35b-a3b,4,6,0.75,V1,,9.0,6.0,18.0,0.125,1,1.5,1.5,continue,ok,1.0015071809675586,0,11.0,0.327
+no-context,gnutls,8,4 models x 1 scan,google/gemini-2.5-flash|google/gemini-3.5-flash|gpt-5.4-nano|mistralai/mistral-small-2603,4,2,0.25,V1,,3.0,2.0,11.0,-0.625,1,1.125,1.125,continue,ok,1.000867042205082,0,10.6,0.401875
+no-context,gnutls,8,4 models x 1 scan,deepseek/deepseek-v4-flash|google/gemini-3.5-flash|openai/gpt-oss-120b|qwen/qwen3.6-35b-a3b,4,4,0.5,V1,,7.0,4.0,24.0,-0.125,1,2.5,2.5,continue,ok,1.0013573181764606,0,10.9,0.34725
+no-context,gnutls,8,4 models x 1 scan,google/gemini-2.5-flash|gpt-5.4-nano|gpt-5.6-luna|openai/gpt-oss-120b,4,4,0.5,V1,,5.0,4.0,14.0,-0.375,1,1.25,1.25,continue,ok,1.0004517530610857,0,10.9,0.525625
+no-context,gnutls,8,4 models x 1 scan,deepseek/deepseek-v4-flash|google/gemini-3.5-flash|openai/gpt-oss-20b|qwen/qwen3.6-35b-a3b,4,3,0.375,V1,,4.0,3.0,10.0,-0.5,1,0.875,0.875,continue,ok,1.000842198036826,0,10.5,0.41925
+no-context,gnutls,8,4 models x 1 scan,google/gemini-3.5-flash|gpt-5.4-nano|openai/gpt-oss-120b|openai/gpt-oss-20b,4,3,0.375,V1,,4.0,3.0,11.0,-0.5,1,1.0,1.0,continue,ok,1.0013329552848413,0,10.8,0.3435
+no-context,gnutls,8,4 models x 1 scan,google/gemini-3.5-flash|gpt-5.4-mini|gpt-5.4-nano|qwen/qwen3.6-35b-a3b,4,3,0.375,V1,,4.0,3.0,10.0,-0.5,1,0.875,0.875,continue,ok,1.002290559036896,0,10.8,0.397375
+no-context,gnutls,8,4 models x 1 scan,deepseek/deepseek-v4-flash|google/gemini-3.5-flash|gpt-5.4-mini|openai/gpt-oss-120b,4,3,0.375,V1,,4.0,3.0,12.0,-0.5,1,1.125,1.125,continue,ok,1.002373096357378,0,16.1,0.336
+no-context,gnutls,8,4 models x 1 scan,gpt-5.4-mini|gpt-5.4-nano|mistralai/mistral-small-2603|qwen/qwen3.6-35b-a3b,4,4,0.5,V1,,6.0,4.0,17.0,-0.25,1,1.625,1.625,continue,ok,1.0013090829917668,0,10.8,0.453
+no-context,gnutls,8,4 models x 1 scan,deepseek/deepseek-v4-flash|google/gemini-2.5-flash|gpt-5.4-mini|gpt-5.4-nano,4,4,0.5,V1,,5.0,4.0,15.0,-0.375,1,1.375,1.375,continue,ok,1.00101539667289,0,10.8,0.505125
+no-context,gnutls,8,4 models x 1 scan,google/gemini-2.5-flash|gpt-5.6-luna|openai/gpt-oss-120b|qwen/qwen3.6-35b-a3b,4,6,0.75,V1,,10.0,6.0,23.0,0.25,1,2.125,2.125,continue,ok,1.0023544340517812,0,10.8,0.235875
+no-context,gnutls,8,4 models x 1 scan,google/gemini-2.5-flash|gpt-5.4-nano|mistralai/mistral-small-2603|openai/gpt-oss-20b,4,2,0.25,V1,,3.0,2.0,8.0,-0.625,1,0.75,0.75,continue,ok,1.0015803130365573,0,10.7,0.472875
+no-context,gnutls,8,4 models x 1 scan,deepseek/deepseek-v4-flash|google/gemini-3.5-flash|mistralai/mistral-small-2603|qwen/qwen3.6-35b-a3b,4,2,0.25,V1,,3.0,2.0,10.0,-0.625,1,1.0,1.0,continue,ok,1.0009622492791437,0,10.7,0.43075
+no-context,gnutls,8,4 models x 1 scan,google/gemini-3.5-flash|gpt-5.4-mini|gpt-5.6-luna|openai/gpt-oss-120b,4,4,0.5,V1,,5.0,4.0,13.0,-0.375,1,1.125,1.125,continue,ok,1.0032163485627268,0,11.0,0.573125
+no-context,gnutls,8,4 models x 1 scan,deepseek/deepseek-v4-flash|google/gemini-2.5-flash|gpt-5.4-nano|gpt-5.6-luna,4,4,0.5,V1,,5.0,4.0,14.0,-0.375,1,1.25,1.25,continue,ok,1.0012214524110032,0,10.9,0.570875
+no-context,gnutls,8,4 models x 1 scan,google/gemini-3.5-flash|mistralai/mistral-small-2603|openai/gpt-oss-120b|qwen/qwen3.6-35b-a3b,4,2,0.25,V1,,3.0,2.0,10.0,-0.625,1,1.0,1.0,continue,ok,1.0009783759338844,0,10.7,0.403
+no-context,gnutls,8,4 models x 1 scan,deepseek/deepseek-v4-flash|google/gemini-2.5-flash|gpt-5.6-luna|openai/gpt-oss-120b,4,4,0.5,V1,,6.0,4.0,14.0,-0.25,1,1.25,1.25,continue,ok,1.001651174792151,0,10.6,0.464
+no-context,gnutls,8,2 models x 2 scans,"('gpt-5.4-nano', 'qwen/qwen3.6-35b-a3b')|(2, 4)|(2, 4)",4,3,0.375,V1,,4.0,3.0,17.0,-0.5,1,1.75,1.75,continue,ok,1.0021648715708176,0,14.6,0.28425
+no-context,gnutls,8,2 models x 2 scans,"('google/gemini-3.5-flash', 'openai/gpt-oss-120b')|(1, 2)|(1, 2)",4,2,0.25,V1,,3.0,2.0,22.0,-0.625,1,2.5,2.5,continue,ok,1.001382204188659,0,9.1,0.29925
+no-context,gnutls,8,2 models x 2 scans,"('openai/gpt-oss-20b', 'qwen/qwen3.6-35b-a3b')|(3, 4)|(3, 4)",4,3,0.375,V1,,5.0,3.0,16.0,-0.375,1,1.625,1.625,continue,ok,1.0014162485193858,0,8.5,0.2505
+no-context,gnutls,8,2 models x 2 scans,"('mistralai/mistral-small-2603', 'openai/gpt-oss-20b')|(1, 4)|(2, 4)",4,1,0.125,V1,,2.0,1.0,19.0,-0.75,1,2.25,2.25,continue,ok,1.0011064591678385,0,8.4,0.39375
+no-context,gnutls,8,2 models x 2 scans,"('gpt-5.4-mini', 'mistralai/mistral-small-2603')|(1, 3)|(1, 4)",4,2,0.25,V1,,3.0,2.0,23.024999999999636,-0.625,1,2.6281249999999545,2.6281249999999545,continue,ok,1.0011091142236836,0,8.5,0.291125
+no-context,gnutls,8,2 models x 2 scans,"('gpt-5.6-luna', 'qwen/qwen3.6-35b-a3b')|(1, 4)|(1, 3)",4,6,0.75,V1,,10.0,6.0,32.0,0.25,1,3.25,3.25,continue,ok,1.0015359297746658,0,8.9,0.230875
+no-context,gnutls,8,2 models x 2 scans,"('google/gemini-2.5-flash', 'gpt-5.4-mini')|(1, 3)|(2, 3)",4,2,0.25,V1,,3.0,2.0,15.0,-0.625,1,1.625,1.625,continue,ok,1.0016213615268215,0,8.6,0.3305
+no-context,gnutls,8,2 models x 2 scans,"('gpt-5.6-luna', 'qwen/qwen3.6-35b-a3b')|(1, 3)|(2, 4)",4,5,0.625,V1,,7.0,5.0,18.0,-0.125,1,1.625,1.625,continue,ok,1.001959476174312,0,8.5,0.377625
+no-context,gnutls,8,2 models x 2 scans,"('google/gemini-3.5-flash', 'openai/gpt-oss-120b')|(1, 4)|(3, 4)",4,4,0.5,V1,,7.0,4.0,27.0,-0.125,1,2.875,2.875,continue,ok,1.0016009019058902,0,8.8,0.317875
+no-context,gnutls,8,2 models x 2 scans,"('gpt-5.4-mini', 'gpt-5.4-nano')|(1, 2)|(1, 3)",4,4,0.5,V1,,6.0,4.0,16.0,-0.25,1,1.5,1.5,continue,ok,1.001056016868037,0,8.7,0.46975
+no-context,gnutls,8,2 models x 2 scans,"('google/gemini-2.5-flash', 'qwen/qwen3.6-35b-a3b')|(1, 2)|(3, 4)",4,3,0.375,V1,,5.0,3.0,14.024999999999636,-0.375,1,1.3781249999999545,1.3781249999999545,continue,ok,1.001606372045096,0,13.8,0.23625
+no-context,gnutls,8,2 models x 2 scans,"('gpt-5.4-nano', 'gpt-5.6-luna')|(2, 3)|(3, 4)",4,4,0.5,V1,,5.0,4.0,14.0,-0.375,1,1.25,1.25,continue,ok,1.0016050171176456,0,8.7,0.505125
+no-context,gnutls,8,2 models x 2 scans,"('gpt-5.4-nano', 'openai/gpt-oss-120b')|(1, 4)|(1, 2)",4,3,0.375,V1,,4.0,3.0,13.0,-0.5,1,1.25,1.25,continue,ok,1.0019370115209432,0,8.7,0.2855
+no-context,gnutls,8,2 models x 2 scans,"('deepseek/deepseek-v4-flash', 'mistralai/mistral-small-2603')|(1, 2)|(1, 4)",4,4,0.5,V1,,9.0,4.0,48.0,0.125,1,5.5,5.5,continue,ok,1.0017529141995534,0,8.6,0.184
+no-context,gnutls,8,2 models x 2 scans,"('gpt-5.6-luna', 'openai/gpt-oss-120b')|(1, 4)|(2, 4)",4,5,0.625,V1,,7.0,5.0,24.0,-0.125,1,2.375,2.375,continue,ok,1.0022888563041101,0,9.0,0.38225
+no-context,gnutls,8,2 models x 2 scans,"('deepseek/deepseek-v4-flash', 'gpt-5.6-luna')|(1, 3)|(1, 4)",4,6,0.75,V1,,9.0,6.0,24.0,0.125,1,2.25,2.25,continue,ok,1.0029290376890707,0,8.9,0.26125
+no-context,gnutls,8,2 models x 2 scans,"('google/gemini-3.5-flash', 'gpt-5.6-luna')|(2, 4)|(3, 4)",4,5,0.625,V1,,7.0,5.0,17.0,-0.125,1,1.5,1.5,continue,ok,1.003736715209098,0,8.8,0.4045
+no-context,gnutls,8,2 models x 2 scans,"('gpt-5.4-nano', 'qwen/qwen3.6-35b-a3b')|(2, 3)|(1, 4)",4,3,0.375,V1,,4.0,3.0,17.0,-0.5,1,1.75,1.75,continue,ok,1.0021648715708176,0,5.9,0.28425
+no-context,gnutls,8,2 models x 2 scans,"('gpt-5.4-mini', 'gpt-5.6-luna')|(2, 3)|(2, 4)",4,6,0.75,V1,,9.0,6.0,32.0,0.125,1,3.25,3.25,continue,ok,1.000882566570667,0,9.0,0.281125
+no-context,gnutls,8,2 models x 2 scans,"('google/gemini-3.5-flash', 'openai/gpt-oss-20b')|(1, 4)|(1, 2)",4,4,0.5,V1,,7.0,4.0,25.0,-0.125,1,2.625,2.625,continue,ok,1.002479384526592,0,8.5,0.34325
+no-context,gnutls,8,10 models x 4 scans,all,40,6,0.75,V1,,6.0,6.0,10.0,-0.25,1,0.5,0.5,continue,ok,1.0060977862448126,0,26.0,0.80375

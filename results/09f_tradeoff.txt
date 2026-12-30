@@ -1,0 +1,15 @@
+Exploratory: what V1's safety costs in stops (plans with 3+ scans, both conditions)
+
+Reproducibility: refits match Step 8 V1 in decision 611/612, in estimate 569/612
+
+  rule                                            stops       unsafe   ready plans stopped
+  V1, P(80% found) at least 0.95                      3    0/3     0%         3/98    3%
+  V1, P(80% found) at least 0.90 (locked rule)        6    1/6    17%         5/98    5%
+  V1, P(80% found) at least 0.80                     16    4/16   25%        12/98   12%
+  V1, P(80% found) at least 0.70                     34   12/34   35%        22/98   22%
+  V1, P(80% found) at least 0.60                     73   42/73   58%        31/98   32%
+  V1, P(80% found) at least 0.50                    128   92/128  72%        36/98   37%
+  no_new_finding                                    399  344/399  86%        55/98   56%
+  vsat_rule                                         110   76/110  69%        34/98   35%
+
+Not in the locked plan: reported as exploratory. The locked rule and its result (H5) stand as reported in Step 8.
