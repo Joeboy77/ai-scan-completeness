@@ -1,0 +1,129 @@
+# Step 11 of Paper A: the remaining analyses promised in the analysis plan.
+#   refits      V1 refit with kappa intervals and targets (v1x), wider priors
+#               (check 6) and two-group difficulty (check 5): 36 jobs
+#   sequential  stopping as scans arrive, scans used: 12 jobs
+#   false       false findings added to the simulation (objection 8): 4 jobs
+# The summary job also runs the quick checks 11a (H2), 11b (H3) and 11c
+# (placebo), then commits every result. GitHub runs about 20 jobs at once and
+# queues the rest. Rerun to resume. Start: "Final checks" > "Run workflow".
+name: Final checks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [v1x, wide, mix]
+        repo: [fogproject, gnutls, httpd, openemr, openssl, wekan]
+        condition: [context, no-context]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install the locked package versions
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lock.txt || pip install -r requirements.txt
+      - run: bash scripts/00_get_data.sh
+      - run: python scripts/11e_refits.py --variant ${{ matrix.variant }} --repo ${{ matrix.repo }} --condition ${{ matrix.condition }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fc11-refit-${{ matrix.variant }}-${{ matrix.repo }}-${{ matrix.condition }}
+          path: results/11e_${{ matrix.variant }}_${{ matrix.repo }}_${{ matrix.condition }}.csv
+
+  sequential:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        repo: [fogproject, gnutls, httpd, openemr, openssl, wekan]
+        condition: [context, no-context]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install the locked package versions
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lock.txt || pip install -r requirements.txt
+      - run: bash scripts/00_get_data.sh
+      - run: python scripts/11d_sequential.py --repo ${{ matrix.repo }} --condition ${{ matrix.condition }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fc11-seq-${{ matrix.repo }}-${{ matrix.condition }}
+          path: results/11d_seq_${{ matrix.repo }}_${{ matrix.condition }}.csv
+
+  false:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [A, B]
+        noise: [low, high]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install the locked package versions
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lock.txt || pip install -r requirements.txt
+      - run: python scripts/11f_false_findings.py --scenario ${{ matrix.scenario }} --noise ${{ matrix.noise }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fc11-false-${{ matrix.scenario }}-${{ matrix.noise }}
+          path: results/11f_ff_${{ matrix.scenario }}_${{ matrix.noise }}.csv
+
+  summarise:
+    needs: [refits, sequential, false]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install the locked package versions
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lock.txt || pip install -r requirements.txt
+      - run: bash scripts/00_get_data.sh
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: fc11-*
+          merge-multiple: true
+          path: downloaded
+      - name: Summaries
+        run: |
+          find downloaded \( -name '11e_*.csv' -o -name '11d_seq_*.csv' -o -name '11f_ff_*.csv' \) -exec cp {} results/ \;
+          ls results/11*
+          python scripts/11a_overlap.py
+          python scripts/11b_difficulty.py
+          python scripts/11c_placebo.py
+          python scripts/11e_refits.py --summary-only
+          python scripts/11d_sequential.py --summary-only
+          python scripts/11f_false_findings.py --summary-only
+      - name: Commit the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898741+github-actions[bot]@users.noreply.github.com"
+          git add results/11*
+          git commit -m "Step 11: remaining planned analyses (GitHub Actions run ${{ github.run_id }})" || echo "Nothing new to commit"
+          git pull --rebase
+          git push

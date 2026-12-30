@@ -14,6 +14,12 @@ The total is the number of rows with z_i = 1. The Beta-Binomial is used in
 closed form, and z is summed out, so the sampler sees only continuous
 parameters.
 
+Prior scales sd_theta_scale (1.0), sd_beta_scale (2.5) and kappa_scale (5.0)
+are the locked V1 values; the wider values of robustness check 6 (plan,
+Section 6) are 5, 5 and 20. kappa_q, sd_beta_q (2.5%, 50%, 97.5% posterior
+quantiles) and p_targets (P(completeness >= t) for t from 0.50 to 0.95) are
+reported for objections 12 and 13 of the plan; they do not change any result.
+
 Locked settings (analysis plan, Sections 4 and 9):
   sd_beta_scale  2.5  spread-of-difficulty prior HalfNormal(2.5)   (V1, main method)
   known          flaws known to exist before scanning (planted flaws). Their
@@ -57,7 +63,8 @@ def counts_matrix(found_sets, scan_models, known=()):
 
 def fit(found_sets, scan_models, draws=2000, tune=2000, chains=4,
         seed=SEED, progressbar=False, target_accept=0.95,
-        sd_beta_scale=2.5, known=None, forecast=None):
+        sd_beta_scale=2.5, known=None, forecast=None, sd_theta_scale=1.0,
+        kappa_scale=5.0):
     import pymc as pm
     import pytensor.tensor as pt
 
@@ -77,9 +84,9 @@ def fit(found_sets, scan_models, draws=2000, tune=2000, chains=4,
 
     with pm.Model() as model:
         mu_t = pm.Normal("mu_theta", 0.0, 1.0)
-        sd_t = pm.HalfNormal("sd_theta", 1.0)
+        sd_t = pm.HalfNormal("sd_theta", sd_theta_scale)
         sd_b = pm.HalfNormal("sd_beta", sd_beta_scale)
-        kappa = pm.HalfNormal("kappa", 5.0)
+        kappa = pm.HalfNormal("kappa", kappa_scale)
         psi = pm.Uniform("psi", 0.0, 1.0)
         theta = pm.Deterministic("theta", mu_t + sd_t * pm.Normal("theta_raw", 0, 1, shape=J))
         beta = sd_b * pm.Normal("beta_raw", 0, 1, shape=M)
@@ -126,7 +133,11 @@ def fit(found_sets, scan_models, draws=2000, tune=2000, chains=4,
     out_fc = None
     if forecast:
         out_fc = _forecast(post, forecast, names, K, seen, M, J, seed)
-    return {"forecast": out_fc,
+    q = lambda v: [float(x) for x in np.quantile(post[v].values.reshape(-1), [0.025, 0.5, 0.975])]
+    p_targets = {f"{t:.2f}": float(np.mean(found / N >= t))
+                 for t in (0.50, 0.60, 0.70, 0.80, 0.90, 0.95)}
+    return {"forecast": out_fc, "kappa_q": q("kappa"), "sd_beta_q": q("sd_beta"),
+            "p_targets": p_targets,
             "est": float(np.median(N)), "lo": float(np.quantile(N, 0.025)),
             "hi": hi, "p_stop80": p_stop, "decision": decision,
             "at_ceiling": float(np.mean(N >= M)),
