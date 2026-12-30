@@ -22,6 +22,10 @@ Usage:
   python scripts/08_test_repos.py --summary-only                     summary and charts
   python scripts/08_test_repos.py --dev-check                        code check on a
                                      development repository only (curl, 3 plans)
+Options used only by the Step 9 robustness runs (defaults reproduce Step 8):
+  --prefix NAME     results files NAME_<repo>_<cond>.csv and NAME_summary.txt
+  --match lenient   count the judge's "match" or "partial" verdicts as found (check 9b)
+  --v1-only         fit V1 only, no baselines or V2 (check 9f)
 """
 import csv
 import importlib.util
@@ -61,7 +65,9 @@ DECISION_METHODS = ["no_new_finding", "vsat_rule", "V1", "V2"]
 FIELDS = ["condition", "repo", "truth", "plan_type", "plan_id", "scans", "found",
           "true_completeness", "method", "known", "est", "lo", "hi", "rel_error",
           "covered", "rel_width", "interval_score", "decision", "status", "max_rhat",
-          "refit", "seconds"]
+          "refit", "seconds", "p_stop80"]
+MATCH = "strict"
+V1_ONLY = False
 
 
 def test_repos(data):
@@ -101,7 +107,7 @@ def bayes(sets, names, known):
 
 def run(repo, cond, plans_limit=None):
     OUT.mkdir(exist_ok=True)
-    data = load_scans(cond)
+    data = load_scans(cond, match=MATCH)
     d = data[repo]
     truth, scans = d["truth"], d["scans"]
     models = sorted({m for m, _ in scans})
@@ -123,30 +129,30 @@ def run(repo, cond, plans_limit=None):
                 "true_completeness": found / truth}
         fc = frequency_counts(sets)
         # Baselines (fast)
-        for name, fn in BASELINES.items():
+        for name, fn in ({} if V1_ONLY else BASELINES).items():
             if (pid, name) in done:
                 continue
             r = fn(fc)
             append(path, {**base, "method": name, "est": r["est"], "lo": r["lo"],
                           "hi": r["hi"], **score(r["est"], r["lo"], r["hi"], truth)})
-        if (pid, "loglinear") not in done:
+        if not V1_ONLY and (pid, "loglinear") not in done:
             r = loglinear(sets, names)
             append(path, {**base, "method": "loglinear", "est": r["est"], "lo": r["lo"],
                           "hi": r["hi"], "status": r["model"],
                           **score(r["est"], r["lo"], r["hi"], truth)})
-        if (pid, "ratio") not in done:
+        if not V1_ONLY and (pid, "ratio") not in done:
             c2 = BASELINES["chao2"](fc)["est"]
             med = calib.get(f"{cond}|{ptype}")
             est = c2 / (1 + med) if (c2 is not None and med is not None and med > -1) else None
             append(path, {**base, "method": "ratio", "est": est,
                           **score(est, None, None, truth)})
-        if len(sets) >= 3:
+        if len(sets) >= 3 and not V1_ONLY:
             for rule, fn in RULES.items():
                 if (pid, rule) not in done:
                     append(path, {**base, "method": rule,
                                   "decision": "stop" if fn(sets) else "continue"})
         # Corrected model, main (V1) and with known flaws (V2)
-        for method, k in (("V1", 0), ("V2", k_known)):
+        for method, k in ((("V1", 0),) if V1_ONLY else (("V1", 0), ("V2", k_known))):
             n += 1
             if (pid, method) in done:
                 continue
@@ -160,7 +166,8 @@ def run(repo, cond, plans_limit=None):
             row = {**base, "method": method, "known": ";".join(known), "est": r.get("est"),
                    "lo": r.get("lo"), "hi": r.get("hi"), "decision": r.get("decision"),
                    "status": r.get("status", "ok"), "max_rhat": r.get("max_rhat"),
-                   "refit": r.get("refit"), "seconds": round(time.time() - t, 1), **s}
+                   "refit": r.get("refit"), "seconds": round(time.time() - t, 1),
+                   "p_stop80": r.get("p_stop80"), **s}
             append(path, row)
             print(f"[{n}/{n_bayes}] {repo} {cond} {ptype:<20} {method} truth {truth} "
                   f"found {found} est {row['est']} [{row['lo']}, {row['hi']}] "
@@ -174,7 +181,10 @@ def num(x):
 
 def load_all():
     rows = []
-    for p in sorted(OUT.glob(f"{PREFIX}_*.csv")):
+    # Only the per-repository result files, never the chart tables this script writes
+    for p in sorted(OUT.glob(f"{PREFIX}_*_*.csv")):
+        if p.stem.split("_")[-1] not in CONDITIONS:
+            continue
         with p.open() as f:
             rows += list(csv.DictReader(f))
     return rows
@@ -289,15 +299,15 @@ def summarise():
     L += [""] + verdicts(rows)
     text = "\n".join(L)
     print(text)
-    (OUT / "08_test_summary.txt").write_text(text + "\n")
-    for name, d in (("08_test_coverage.csv", cov_chart), ("08_test_stops.csv", stop_chart)):
+    (OUT / f"{PREFIX}_summary.txt").write_text(text + "\n")
+    for name, d in ((f"{PREFIX}_coverage.csv", cov_chart), (f"{PREFIX}_stops.csv", stop_chart)):
         if d:
             with (OUT / name).open("w", newline="") as f:
                 w = csv.DictWriter(f, fieldnames=list(d[0]))
                 w.writeheader()
                 w.writerows(d)
     draw(cov_chart, stop_chart)
-    print("Saved results/08_test_summary.txt, 08_test_coverage.png, 08_test_stops.png")
+    print(f"Saved results/{PREFIX}_summary.txt, {PREFIX}_coverage.png, {PREFIX}_stops.png")
 
 
 def verdicts(rows):
@@ -398,7 +408,7 @@ def draw(cov_chart, stop_chart):
                  "line: the 95% target. A failed estimate or 'not enough evidence' counts as a miss.",
                  fontsize=7, color="#666666")
         fig.tight_layout(rect=(0, 0.03, 1, 0.9))
-        fig.savefig(OUT / "08_test_coverage.png", dpi=300)
+        fig.savefig(OUT / f"{PREFIX}_coverage.png", dpi=300)
         plt.close(fig)
 
     rules = DECISION_METHODS
@@ -432,13 +442,18 @@ def draw(cov_chart, stop_chart):
     fig.text(0.01, 0.005, "Six test repositories; plans with 3 or more scans. Each dot is one stop.",
              fontsize=7, color="#666666")
     fig.tight_layout(rect=(0, 0.03, 1, 1))
-    fig.savefig(OUT / "08_test_stops.png", dpi=300)
+    fig.savefig(OUT / f"{PREFIX}_stops.png", dpi=300)
     plt.close(fig)
 
 
 def main():
     args = sys.argv[1:]
-    global PREFIX
+    global PREFIX, MATCH, V1_ONLY
+    if "--prefix" in args:
+        PREFIX = args[args.index("--prefix") + 1]
+    if "--match" in args:
+        MATCH = args[args.index("--match") + 1]
+    V1_ONLY = "--v1-only" in args
     if "--dev-check" in args:
         # Code check only: a development repository, 3 plans, separate files.
         PREFIX = "08_devcheck"
@@ -450,7 +465,7 @@ def main():
         return
     repo = args[args.index("--repo") + 1]
     cond = args[args.index("--condition") + 1]
-    allowed = test_repos(load_scans(cond))
+    allowed = test_repos(load_scans(cond, match=MATCH))
     if repo not in allowed:
         sys.exit(f"{repo} is not a test repository; choose from {allowed}")
     run(repo, cond)
