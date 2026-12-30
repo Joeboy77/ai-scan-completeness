@@ -44,3 +44,7 @@ ddc5eb84cb2d7bc95c66e1da84352036423b901f.
 
 Development repositories (fixed in the plan, seed 20261229): curl, pearweb.
 All other repositories are test data and are not used to build the method.
+
+## scancount, the tool
+
+`tool/` holds `scancount`, a command-line tool that applies the paper's method (V1) to anyone's scan results: see `tool/README.md`.

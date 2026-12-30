@@ -5,3 +5,7 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .venv/
+tool/build/
+*.egg-info/
+__pycache__/
+.pytest_cache/

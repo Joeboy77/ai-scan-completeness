@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scancount"
+version = "0.1.0"
+description = "How many vulnerabilities did the AI scans miss? Capture-recapture estimates and stopping decisions for repeated AI security scans."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Joseph Acheampong", email = "acheampongjoseph470@gmail.com" }]
+dependencies = ["numpy", "scipy", "pymc>=5", "arviz"]
+
+[project.optional-dependencies]
+fast = ["nutpie"]
+test = ["pytest"]
+
+[project.scripts]
+scancount = "scancount.cli:main"
+
+[tool.setuptools]
+packages = ["scancount"]
+
+[tool.setuptools.package-data]
+scancount = ["example.csv"]

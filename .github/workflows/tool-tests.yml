@@ -1,0 +1,22 @@
+# Runs the scancount tests on every push that touches the tool or the model.
+name: Tool tests
+
+on:
+  push:
+    paths: ["tool/**", "src/corrected.py", ".github/workflows/tool-tests.yml"]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install scancount
+        run: |
+          python -m pip install --upgrade pip
+          pip install "./tool[fast,test]"
+      - name: Run the tests
+        run: cd tool && python -m pytest -q tests
