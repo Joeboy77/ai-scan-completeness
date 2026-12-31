@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this code or the scancount tool, please cite the paper below and this software."
-title: "ai-scan-completeness: code, data and the scancount tool for reliable stopping rules for AI security scanning"
+title: "ai-scan-completeness: Code, Data and the scancount Tool for \"How Many Vulnerabilities Did the AI Miss?\""
 type: software
-version: 1.4.0
+version: 1.5.0
 license: MIT
 repository-code: "https://github.com/Joeboy77/ai-scan-completeness"
 keywords:
@@ -12,13 +12,13 @@ keywords:
   - stopping rules
   - Bayesian inference
 authors:
-  - family-names: Acheampong
-    given-names: Joseph
-    email: acheampongjoseph470@gmail.com
-    affiliation: "Department of Computer Science, University of Ghana"
   - family-names: Ammah
     given-names: Paul Nii Takie
     email: pammah@ug.edu.gh
+    affiliation: "Department of Computer Science, University of Ghana"
+  - family-names: Acheampong
+    given-names: Joseph
+    email: acheampongjoseph470@gmail.com
     affiliation: "Department of Computer Science, University of Ghana"
 contact:
   - family-names: Ammah
@@ -27,14 +27,14 @@ contact:
     affiliation: "Department of Computer Science, University of Ghana"
 preferred-citation:
   type: article
-  title: "How Many Vulnerabilities Did the AI Miss? Reliable Stopping Rules for AI Security Scanning"
-  status: preprint
+  title: "How Many Vulnerabilities Did the AI Miss? Calibrated Estimates and the Limits of Stopping Rules for Repeated AI Security Scans"
+  status: in-preparation
   authors:
-    - family-names: Acheampong
-      given-names: Joseph
-      affiliation: "Department of Computer Science, University of Ghana"
     - family-names: Ammah
       given-names: Paul Nii Takie
       email: pammah@ug.edu.gh
       affiliation: "Department of Computer Science, University of Ghana"
-date-released: 2026-12-30
+    - family-names: Acheampong
+      given-names: Joseph
+      affiliation: "Department of Computer Science, University of Ghana"
+date-released: 2026-12-31
