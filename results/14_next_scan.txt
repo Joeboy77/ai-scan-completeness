@@ -1,0 +1,28 @@
+Next-batch decisions on the Step 10 forecasts (exploratory): 720 batches, 349 of them found at least one new CVE, 592 new CVEs in all; 26 batches have no V1 forecast
+
+  rule                           run  found new  CVEs caught  skipped, would find
+  always run                     720  349 (48%)   592 (100%)             0 of 0
+  never run                        0    0 ( 0%)     0 ( 0%)           349 of 720
+  V1: median forecast >= 1       278  178 (64%)   351 (59%)           171 of 442
+  V1: 90% quantile >= 1          711  344 (48%)   586 (99%)             5 of 9
+  V1: 90% quantile >= 2          481  250 (52%)   458 (77%)            99 of 239
+  Chao: forecast >= 0.5          164   88 (54%)   202 (34%)           261 of 556
+  Chao: forecast >= 1             67   37 (55%)    83 (14%)           312 of 653
+
+By next step, rule 'V1: 90% quantile >= 1' (runs / of which found new; skipped / would find):
+  add five new models         237 / 95      3 / 3
+  add one new model           234 / 102     6 / 2
+  same model, 2 more runs     240 / 147     0 / 0
+
+Net value, sum over batches run of (new CVEs - c), c = cost of a batch in CVEs:
+  rule                           c = 0.25    c = 0.5    c = 1.0    c = 2.0
+  always run                          412        232       -128       -848
+  never run                             0          0          0          0
+  V1: median forecast >= 1            282        212         73       -205
+  V1: 90% quantile >= 1               408        230       -125       -836
+  V1: 90% quantile >= 2               338        218        -23       -504
+  Chao: forecast >= 0.5               161        120         38       -126
+  Chao: forecast >= 1                  66         50         16        -51
+  oracle (knows the outcome)          505        418        243        110
+
+Best rule by cost: c = 0.25: always run (412); c = 0.5: always run (232); c = 1.0: V1: median forecast >= 1 (73); c = 2.0: never run (0)

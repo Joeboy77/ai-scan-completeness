@@ -144,7 +144,27 @@ def fit(found_sets, scan_models, draws=2000, tune=2000, chains=4,
             "kappa": float(post["kappa"].values.mean()),
             "max_rhat": float(summ["r_hat"].max()),
             "min_ess": float(summ["ess_bulk"].min()),
+            **_diagnostics(idata, summ, N, chains),
             "status": "ok", "N_draws": N, "M": M}
+
+
+def _diagnostics(idata, summ, N, chains):
+    """Convergence diagnostics beyond the R-hat of the hyperparameters, added in
+    revision 1: smallest bulk and tail ESS of the hyperparameters, divergent
+    transitions after warm-up, and R-hat and bulk ESS of N itself. Computed
+    after every random draw, so they do not change any estimate."""
+    import arviz as az
+    out = {"min_ess_tail": float(summ["ess_tail"].min()), "divergences": None,
+           "rhat_N": None, "ess_N": None}
+    try:
+        out["divergences"] = int(np.asarray(idata.sample_stats["diverging"]).sum())
+    except (KeyError, AttributeError):
+        pass
+    by_chain = np.asarray(N, dtype=float).reshape(chains, -1)
+    if np.ptp(by_chain) > 0:  # constant N (every draw equal) has no R-hat
+        out["rhat_N"] = float(az.rhat(by_chain))
+        out["ess_N"] = float(az.ess(by_chain))
+    return out
 
 
 def _forecast(post, future, names, K, seen, M, J, seed):

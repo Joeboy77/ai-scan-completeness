@@ -1,0 +1,129 @@
+# Step 13 of Paper A: analyses asked for in the internal review (revision 1).
+#   refits   V1 refit with full diagnostics (diag), wider priors with full
+#            diagnostics (wide), sigma_beta ~ HalfNormal(1) (sb1): 36 jobs
+#   judge    judge verdicts redrawn from the hand check, 3 replicates: 36 jobs
+#   sim      the simulation with 4 chains x 2,000 and the refit rule: 18 jobs
+# The summary job writes results/13_revision_summary.txt and commits every
+# result. GitHub runs about 20 jobs at once and queues the rest.
+# Start: Actions > "Revision checks" > "Run workflow". If a job fails, use
+# "Re-run failed jobs": the summary then runs again with all results.
+name: Revision checks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [diag, wide, sb1]
+        repo: [fogproject, gnutls, httpd, openemr, openssl, wekan]
+        condition: [context, no-context]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install the locked package versions
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lock.txt || pip install -r requirements.txt
+      - run: bash scripts/00_get_data.sh
+      - run: python scripts/13_revision.py --run ${{ matrix.run }} --repo ${{ matrix.repo }} --condition ${{ matrix.condition }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rev13-${{ matrix.run }}-${{ matrix.repo }}-${{ matrix.condition }}
+          path: results/13_${{ matrix.run }}_${{ matrix.repo }}_${{ matrix.condition }}.csv
+
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        rep: [1, 2, 3]
+        repo: [fogproject, gnutls, httpd, openemr, openssl, wekan]
+        condition: [context, no-context]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install the locked package versions
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lock.txt || pip install -r requirements.txt
+      - run: bash scripts/00_get_data.sh
+      - run: python scripts/13_revision.py --run judge --rep ${{ matrix.rep }} --repo ${{ matrix.repo }} --condition ${{ matrix.condition }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rev13-judge${{ matrix.rep }}-${{ matrix.repo }}-${{ matrix.condition }}
+          path: results/13_judge${{ matrix.rep }}_${{ matrix.repo }}_${{ matrix.condition }}.csv
+
+  sim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        scenario: [A, B]
+        plan: ["1", "4", "10"]
+        method: [V1, V2k2, V2k5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install the locked package versions
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lock.txt || pip install -r requirements.txt
+      - run: bash scripts/00_get_data.sh
+      - run: python scripts/13_revision.py --run sim --scenario ${{ matrix.scenario }} --plan ${{ matrix.plan }} --method ${{ matrix.method }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rev13-sim-${{ matrix.scenario }}-${{ matrix.plan }}-${{ matrix.method }}
+          path: results/13_sim_${{ matrix.scenario }}_${{ matrix.plan }}_${{ matrix.method }}.csv
+
+  summarise:
+    needs: [refits, judge, sim]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install the locked package versions
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-lock.txt || pip install -r requirements.txt
+      - run: bash scripts/00_get_data.sh
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rev13-*
+          merge-multiple: true
+          path: downloaded
+      - name: Summary
+        run: |
+          find downloaded -name '13_*.csv' -exec cp {} results/ \;
+          ls results/13_* | wc -l
+          python scripts/13_revision.py --summary-only
+          python scripts/14_next_scan.py
+      - name: Commit the results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898741+github-actions[bot]@users.noreply.github.com"
+          git add results/13_* results/14_*
+          git commit -m "Step 13: revision checks (GitHub Actions run ${{ github.run_id }})" || echo "Nothing new to commit"
+          git pull --rebase
+          git push
