@@ -75,7 +75,7 @@ def fig_coverage():
         clean(ax)
     axes[0].set_yticks(range(len(methods)))
     axes[0].set_yticklabels([NAME[m] for m in reversed(methods)])
-    fig.supxlabel("Share of plans whose 95% interval holds the true number of CVEs (large dot: mean over the 12 repository-condition cells; small dots: each cell)", fontsize=7.5, y=0.03)
+    fig.supxlabel("Share of plans whose 95% interval holds the true number of CVEs", fontsize=8, y=0.03)
     fig.tight_layout(rect=(0, 0.06, 1, 1))
     fig.savefig(OUT / "fig_coverage.pdf")
 

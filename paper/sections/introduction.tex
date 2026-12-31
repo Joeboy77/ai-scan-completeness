@@ -19,4 +19,6 @@ The paper makes five contributions.
 \item \emph{Conditions for practice, and a tool.} The estimates are only as good as the findings they use: at a precision of 0.90, false findings sent the estimate up by 148--178\% in large plans. Checking a stopping rule after every scan raises its unsafe rate. A lower target, such as half the flaws, can be certified safely and often. We release the method as a tested command-line tool, \texttt{scancount} (Section~\ref{sec:discussion}).
 \end{enumerate}
 
+These findings come from one benchmark: six test repositories with 5 to 24 CVEs each, ten models, none of them a frontier model, and one scanning harness. The proof in Section~\ref{sec:limit} does not depend on them; the measured rates do, and Section~\ref{sec:threats} discusses how far they may carry.
+
 Section~\ref{sec:related} reviews related work, Section~\ref{sec:questions} states the research questions and the plan, Section~\ref{sec:data} describes the data, and Section~\ref{sec:methods} the methods. Section~\ref{sec:limit} gives the limit and its proof. Section~\ref{sec:results} reports the results, Section~\ref{sec:discussion} discusses them, Section~\ref{sec:threats} sets out the threats to validity, and Section~\ref{sec:conclusion} concludes.

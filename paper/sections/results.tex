@@ -68,7 +68,7 @@ Plan & Chao2 & Log-lin. & V1 & V2 & Chao2 & Log-lin. & V1 & V2 \\
 
 \paragraph{Known flaws.} V2, given five CVEs known in advance, had the same coverage as V1 (95\%) with narrower intervals (median interval score 0.92 against 1.50). On HoF-Bench its known flaws are a random sample of the CVEs by construction, which is V2's assumption, so this is its best case (Section~\ref{sec:res-limits}).
 
-\paragraph{Simulation.} In simulation, V1's coverage was 98--99\% in scenario A, where difficulty follows its model, and 90\%, 95\% and 69\% in the three plans of scenario B, where 30\% of the flaws are almost never found (Table~\ref{tab:simulation}). Chao2 covered 38--84\% and the log-linear models 35--61\%. The collapse of V1 to 69\% in the largest plan of scenario B is the limit of Section~\ref{sec:limit} at work: the hidden group leaves too little trace for any model to count it. Of the 1{,}199 simulation fits, 233 had an $\widehat{R}$ above 1.01 with the two chains used there (largest 1.047); leaving them out changed coverage by at most 9 percentage points and no conclusion. On the test data, with four chains and the refit rule, no fit remained above 1.01 (largest 1.010, 4 refits of 1{,}212).
+\paragraph{Simulation.} In simulation, V1's coverage was 98--99\% in scenario A, where difficulty follows its model, and 90\%, 95\% and 69\% in the three plans of scenario B, where 30\% of the flaws are almost never found (Table~\ref{tab:simulation}). Chao2 covered 38--84\% and the log-linear models 35--61\%. The collapse of V1 to 69\% in the largest plan of scenario B is the limit of Section~\ref{sec:limit} at work: the hidden group leaves too little trace for any model to count it. These fits used two chains of 1{,}000 draws, and 233 of the 1{,}199 had an $\widehat{R}$ above 1.01 (largest 1.047). Refitting the whole simulation with the sampling used on the test data, four chains of 2{,}000 draws and the refit rule, every fit settled (largest 1.010); V1's coverage changed by at most 4 percentage points, and the stops and unsafe stops in the largest plans did not change. On the test data, with four chains and the refit rule, no fit remained above 1.01 (largest 1.010; 4 of the 1{,}212 fits of V1 and V2 needed a refit). Appendix~\ref{app:convergence} gives the details.
 
 \begin{table}[t]
 \caption{Simulation: coverage of the 95\% intervals, and V1's stops. Scenario A follows V1's model; in scenario B, 30\% of the flaws are almost never found. 100 repetitions per plan (50 for V2 with five known flaws).}\label{tab:simulation}
@@ -114,12 +114,12 @@ Fixed plans & No new finding & 399 & 344 (86\%) & 55/98 & -- \\
  & V1, certainty 0.70 & 34 & 12 (35\%) & 22/98 & -- \\
  & V2, certainty 0.90 & 24 & 4 (17\%) & 20/98 & -- \\
 \midrule
-One model, 4 runs & No new finding & 93 & 85 (91\%) & & 3 \\
- & VSAT rule & 29 & 26 (90\%) & & 4 \\
- & V1 & 0 & -- & & -- \\
-Up to 10 models & No new finding & 120 & 103 (86\%) & & 3.5 \\
- & VSAT rule & 80 & 52 (65\%) & & 6 \\
- & V1 & 10 & 4 (40\%) & & 9 \\
+One model, 4 runs & No new finding & 93 & 85 (91\%) & -- & 3 \\
+ & VSAT rule & 29 & 26 (90\%) & -- & 4 \\
+ & V1 & 0 & -- & -- & -- \\
+Up to 10 models & No new finding & 120 & 103 (86\%) & -- & 3.5 \\
+ & VSAT rule & 80 & 52 (65\%) & -- & 6 \\
+ & V1 & 10 & 4 (40\%) & -- & 9 \\
 \botrule
 \end{tabular*}
 \end{table}
@@ -133,6 +133,8 @@ Up to 10 models & No new finding & 120 & 103 (86\%) & & 3.5 \\
 \subsection{RQ4: forecasting further scans}\label{sec:res-forecast}
 
 V1's 80\% forecast intervals held the actual number of new CVEs in 89\% of 720 plans (95\% bootstrap interval over repositories 85\% to 94\%), between 86\% and 92\% in each situation and condition, and between 82\% (gnutls) and 98\% (wekan) in each repository (Figure~\ref{fig:forecast}). H8 holds. The 26 plans whose seen scans had found nothing received no forecast and count as misses; among the others, coverage was 93\%. An 80\% interval that holds 89\% of the time is conservative, partly because the counts are small whole numbers and the interval includes both of its ends. The misses were one-sided: the actual count was above the interval 48 times and below it twice. When the forecast is wrong, further scans find more than expected, in line with Section~\ref{sec:limit}. The median forecast was no more accurate than the Chao-based extrapolation \citep{chao2014rarefaction}, with mean absolute errors of 0.70--0.82 against 0.76--0.85 CVEs; V1's contribution is a calibrated range, which the extrapolation does not give.
+
+\paragraph{Is the next batch worth running?} A team can use the forecast to decide whether to scan further (exploratory). Of the 720 batches of further scans, 349 found at least one new CVE. Running a batch only when V1's median forecast was at least one new CVE ran 278 batches, 64\% of which found one, and caught 59\% of the new CVEs; running only when the Chao-based forecast was at least 0.5 ran 164 batches, 54\% of which found one, and caught 34\%. Suppose a batch costs $c$, in units of the value of finding one CVE, and a rule is worth the CVEs it finds less the cost of the batches it runs. Then running every batch was best for $c \le 0.5$, V1's median rule was best for $c = 1$ (worth 73, against 38 for the Chao rule, 0 for running none and $-128$ for running all), and running none was best for $c = 2$. The forecast helps most when a batch costs about what a CVE is worth.
 
 \begin{figure}[t]
 \centering
@@ -167,7 +169,7 @@ Neither method stopped safely on VSAT. V1 stopped in seven runs, and in three of
 \subsection{Robustness}\label{sec:res-robust}
 
 \begin{table}[t]
-\caption{V1 on the test plans under each check. \emph{Coverage}: refusals count as misses. \emph{Given}: coverage of the intervals actually given. \emph{Refused}: share answered ``not enough evidence''. Stops on plans with three or more scans.}\label{tab:robust}
+\caption{V1 on the test plans under each check. \emph{Coverage}: refusals count as misses. \emph{Given}: coverage of the intervals actually given. \emph{Refused}: share answered ``not enough evidence''. Stops on plans with three or more scans. Rows marked $\dagger$ are exploratory; for the redrawn verdicts, ranges are over three replicates.}\label{tab:robust}
 \footnotesize
 \begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrr}
 \toprule
@@ -178,13 +180,17 @@ Refit with the same seeds & 95\% & 98\% & 2\% & 1.50 & 6 & 1 \\
 Loose matching (match or partial) & 98\% & 98\% & 1\% & 1.40 & 7 & 1 \\
 Wider priors & 84\% & 98\% & 15\% & 3.20 & 6 & 1 \\
 Two-group difficulty & 66\% & 99\% & 33\% & 5.26 & 21 & 4 \\
+Development prior, $\sigma_\beta \sim \text{Half-}\mathcal{N}(1)^\dagger$ & 92\% & 94\% & 3\% & 1.50 & 48 & 13 \\
+Judge verdicts redrawn$^\dagger$ & 96--97\% & 98\% & 2\% & 1.60 & 9--13 & 0--1 \\
 \botrule
 \end{tabular*}
 \end{table}
 
+\paragraph{The development prior.} The prior on $\sigma_\beta$ was widened during development, after unsafe stops on the development repositories (Section~\ref{sec:methods}). Refitting the test plans with the first version, $\text{Half-}\mathcal{N}(1)$ (exploratory), left coverage at 92\% and the interval score at 1.50, so H4 does not rest on that choice. The stopping rule does. It stopped 48 times, 13 of them (27\%) before 80\% had been found, and in 35 of the 98 plans that had reached 80\%. H5 fails under either prior, for opposite reasons: the first version stops often and unsafely, the locked one safely and almost never. This is the trade-off of Figure~\ref{fig:stopping} once more; what the change bought was safety, paid for in stops.
+
 \paragraph{Matching rule.} Counting partial matches as found raised the share of CVEs found, but no conclusion changed. Chao2's coverage was 58\%, V1's 98\%, and V1's advantage over Chao2 was 39 points with context (25 to 54) and 42 without (26 to 57). V1's interval score advantage over Chao2 shrank to almost nothing, 1.40 against 1.43, and its point estimates were less biased, between $-12\%$ and $+4\%$ by plan type. The rules in use stayed unsafe: 64\% of the stops of \emph{no new finding} and 46\% of the VSAT rule's came before 80\%.
 
-\paragraph{The judge.} The authors agreed with each other on 19 of the 20 items they both checked (95\%; Cohen's $\kappa = 0.91$ \citep{cohen1960coefficient}), so the four-point rule can be applied consistently. Their agreement with the automated judge was moderate (Table~\ref{tab:judge}): 70\% exact agreement, $\kappa = 0.53$ over three classes and 0.56 for match against not match, in the terms of \citet{landis1977measurement}. The disagreements were mostly on borderline cases. When the judge said match, the authors said no match in 3 of 40 items (8\%), so the judge seldom credits a scan with a CVE it did not find. When the judge said partial, the authors said match in 15 of 30. The judge is stricter than the authors, not looser. Because the sample was drawn in fixed shares, we reweighted it to the 9{,}414 judge decisions (exploratory): the authors would call about 3{,}073 decisions a match (95\% interval 2{,}637 to 3{,}776, from Jeffreys intervals per verdict \citep{brown2001interval}), against 2{,}955 strict matches and 3{,}682 loose ones. The strict rule used for the main results is the closer of the two, within 4\% of the authors' count (interval $-11\%$ to $+28\%$). These are counts of findings, not of scans that found a CVE.
+\paragraph{The judge.} The authors agreed with each other on 19 of the 20 items they both checked (95\%; Cohen's $\kappa = 0.91$ \citep{cohen1960coefficient}), so the four-point rule can be applied consistently. Their agreement with the automated judge was moderate (Table~\ref{tab:judge}): 70\% exact agreement, $\kappa = 0.53$ over three classes and 0.56 for match against not match, in the terms of \citet{landis1977measurement}. The disagreements were mostly on borderline cases. When the judge said match, the authors said no match in 3 of 40 items (8\%), so the judge seldom credits a scan with a CVE it did not find. When the judge said partial, the authors said match in 15 of 30. The judge is stricter than the authors, not looser. Because the sample was drawn in fixed shares, we reweighted it to the 9{,}414 judge decisions (exploratory): the authors would call about 3{,}073 decisions a match (95\% interval 2{,}637 to 3{,}776, from Jeffreys intervals per verdict \citep{brown2001interval}), against 2{,}955 strict matches and 3{,}682 loose ones. The strict rule used for the main results is the closer of the two, within 4\% of the authors' count (interval $-11\%$ to $+28\%$). These are counts of findings, not of scans that found a CVE. To see how far the judge's errors could move the results, we redrew all 9{,}414 verdicts from the hand check (exploratory): a finding the judge called match, partial or no match became a match with the probability the authors gave that verdict, drawn once per data set from its Jeffreys posterior, and V1 and Chao2 were refitted on three such data sets. The true number of CVEs does not change. The scans then found between 0\% and 11\% more CVEs than under the strict rule in the median plan. Chao2's coverage rose to 66--69\%, still far below 95\%, and V1's was 96--97\%, with 9 to 13 stops of which at most one was unsafe (Table~\ref{tab:robust}). No conclusion depends on the judge's errors.
 
 \begin{table}[t]
 \caption{Hand check of the benchmark's judge: 99 decisions, judged by the authors without seeing the judge's verdict.}\label{tab:judge}
@@ -225,4 +231,4 @@ Plan & Method & Cover & Error & Cover & Error & Cover & Error \\
 \end{tabular*}
 \end{table}
 
-\paragraph{Reproducibility and convergence.} Refitting V1 on a different machine with the same seeds reproduced the stop decision in 611 of 612 plans. The estimates differed in 43 plans, always by exactly one CVE, which is floating-point noise moving the median of a whole-number posterior. In the refits with wider priors, 13 of 612 fits remained above $\widehat{R} = 1.01$ after the refit (largest 1.118); the two-group and locked versions had none or one.
+\paragraph{Reproducibility and convergence.} Refitting V1 on a different machine with the same seeds reproduced the stop decision in 611 of 612 plans. The estimates differed in 43 plans, always by exactly one CVE, which is floating-point noise moving the median of a whole-number posterior. A second refit that also recorded effective sample sizes, divergent transitions and $\widehat{R}$ for $N$ itself reproduced the decision in 611 of 612 plans again. No V1 fit in it had $\widehat{R}$ above 1.01 for any hyperparameter or for $N$ (largest 1.009); the smallest bulk effective sample size was 660, the smallest tail one 281, and 5 of 600 fits had divergent transitions, 7 in all. The wider priors sampled poorly, with 1{,}102 divergent transitions in 56 fits and 10 fits above 1.01 after the refit, so their row in Table~\ref{tab:robust} is uncertain by a few points: a second run gave 82\% coverage. Appendix~\ref{app:convergence} gives the details.

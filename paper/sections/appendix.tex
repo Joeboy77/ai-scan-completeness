@@ -1,0 +1,46 @@
+\begin{appendices}
+
+\section{Convergence of the fits}\label{app:convergence}
+
+The main analysis recorded, for every fit, the largest rank-normalised $\widehat{R}$ over the five hyperparameters \citep{vehtari2021rank}, and the refit rule (Section~\ref{sec:methods}) was based on it. To check the fits more fully, we refitted V1 and its variants with the same seeds and sampling, recording in addition the smallest bulk and tail effective sample size (ESS) over the hyperparameters, the number of divergent transitions after warm-up, and $\widehat{R}$ and bulk ESS for $N$, the quantity the intervals describe. This refit of V1 reproduced the decision of the main analysis in 611 of 612 test plans, and the estimate within one CVE in all of them. Table~\ref{tab:convergence} summarises the diagnostics. V2's 612 fits in the main analysis recorded $\widehat{R}$ only; none was above 1.01 after the refit (largest 1.010).
+
+\begin{table}[h]
+\caption{Convergence diagnostics. Fits with four chains of 2{,}000 draws after 2{,}000 warm-up and the refit rule; plans in which the scans found nothing have no fit. \emph{Refitted}: fits run again with twice the draws because $\widehat{R}$ exceeded 1.01. \emph{$\widehat{R} > 1.01$}: fits still above 1.01 afterwards, for any hyperparameter and for $N$. ESS: smallest over all fits of the smallest value over the hyperparameters. \emph{Divergent}: fits with any divergent transition (total in brackets).}\label{tab:convergence}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lrrrrrr}
+\toprule
+Fits & Number & Refitted & $\widehat{R} > 1.01$ & Bulk ESS & Tail ESS & Divergent \\
+\midrule
+V1, locked & 600 & 1 & 0 / 0 & 660 & 281 & 5 (7) \\
+$\sigma_\beta \sim \text{Half-}\mathcal{N}(1)$ & 600 & 0 & 0 / 0 & 834 & 564 & 6 (6) \\
+Wider priors & 600 & 47 & 10 / 19 & 18 & 11 & 56 (1{,}102) \\
+Judge verdicts redrawn & 1{,}823 & 4 & 0 / 0 & 589 & 241 & 20 (57) \\
+Simulation, all methods & 1{,}199 & 1 & 0 / 0 & 754 & 411 & 2 (5) \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Test repositories.} The locked V1 converged well: two of its 600 fits had a tail ESS below 400 and none had a bulk ESS below 660, and divergent transitions were rare (7 in 5 fits). The 1{,}212 fits of the main analysis are those of V2 on all 612 test plans and of V1 on the 600 plans in which the scans found at least one CVE; in the other 12, V1 has nothing to fit and counts as a miss. The version with wider priors is the exception. Its wide priors were hard to sample: 56 of its fits had divergent transitions. Its results in Table~\ref{tab:robust} come from an earlier run, in which 13 of 612 fits remained above 1.01 (largest 1.118); in this run, 10 remained above 1.01 and coverage, counting refusals as misses, was 82\% rather than 84\%. Its conclusion, that coverage falls because the model refuses more often while the intervals it gives stay calibrated (98\% in both runs), holds in both.
+
+\paragraph{Simulation.} The simulation of Section~\ref{sec:results} was run as planned with two chains of 1{,}000 draws and no refit, and 233 of its 1{,}199 fits had $\widehat{R}$ above 1.01 (largest 1.047). Refitted with the sampling of the test data, every fit settled. Table~\ref{tab:simrefit} compares V1's coverage in the two runs.
+
+\begin{table}[h]
+\caption{Simulation: coverage of V1's 95\% intervals with the planned sampling (two chains of 1{,}000 draws) and refitted with four chains of 2{,}000 draws and the refit rule. 100 data sets per cell; refusals count as misses.}\label{tab:simrefit}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llrr}
+\toprule
+Scenario & Plan & Planned & Refitted \\
+\midrule
+A & 1 model $\times$ 4 runs & 98\% & 98\% \\
+ & 4 models $\times$ 1 run & 99\% & 100\% \\
+ & 10 models $\times$ 4 runs & 99\% & 99\% \\
+B & 1 model $\times$ 4 runs & 90\% & 94\% \\
+ & 4 models $\times$ 1 run & 95\% & 95\% \\
+ & 10 models $\times$ 4 runs & 69\% & 68\% \\
+\botrule
+\end{tabular*}
+\end{table}
+
+The largest change for V1 was 4 points, and the largest for any method was 2 points for V2. In the largest plans, V1 stopped 71 times in scenario A with no unsafe stop and 65 times in scenario B with 32 unsafe in both runs, and V2 with five known flaws stopped 22 times in scenario B, 8 of them unsafely. No conclusion of the paper depends on the sampling of the simulation.
+
+\end{appendices}
